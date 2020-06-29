@@ -1,0 +1,223 @@
+/* Customizar radio button */
+.radio_pregunta {
+  left: 11px;
+  height: 16px;
+  width: 16px;
+}
+
+/* The container */
+.container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+/* Hide the browser's default radio button */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Create a custom radio button */
+.checkmark {
+  z-index: -5;
+  position: absolute;
+  top: 0;
+  left: 11px;
+  height: 16px;
+  width: 16px;
+  background-color: white;
+  border: 2px solid gray;
+  border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+  background-color: white;
+  border: 2px solid orange;
+}
+
+/* When the radio button is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  background-color: white;
+  border: 2px solid orange;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.container .checkmark:after {
+ 	top: 3px;
+	left: 3px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: orange;
+}
+
+
+.invoice-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    /* background-color: #ffffff; */
+    /* border: 1px solid #eee; */
+    box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+    font-size: 16px;
+    line-height: 24px;
+    font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+    color: #555;
+}
+
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+
+.invoice-box table {
+    width: 100%;
+    line-height: inherit;
+    text-align: left;
+}
+
+.invoice-box table td {
+    padding: 5px;
+    vertical-align: top;
+}
+
+/* .invoice-box table tr td:nth-child(2) {
+    text-align: right;
+}*/
+
+.invoice-box table tr.top table td {
+    padding-bottom: 20px;
+}
+
+.invoice-box table tr.top table td.title {
+    font-size: 45px;
+    line-height: 45px;
+    color: #333;
+}
+
+.invoice-box table tr.information table td {
+    padding-bottom: 40px;
+}
+
+.invoice-box table tr.heading td {
+    background: #eee;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.invoice-box table tr.details td {
+    padding-bottom: 0px;
+    padding-top: 0px;
+}
+
+.invoice-box table tr.item td{
+    border-bottom: 1px solid #eee;
+}
+
+.invoice-box table tr.item.last td {
+    border-bottom: none;
+}
+
+.invoice-box table tr.total td:nth-child(2) {
+    border-top: 2px solid #eee;
+    font-weight: bold;
+}
+
+@media only screen and (max-width: 600px) {
+    .invoice-box table tr.top table td {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+
+    .invoice-box table tr.information table td {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+}
+
+/** RTL **/
+.rtl {
+    direction: rtl;
+    font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+}
+
+.rtl table {
+    text-align: right;
+}
+
+#prueba2 {
+    margin-top: 20px;
+    padding: 0px !important;
+}
+
+.progress-wrapper{
+    font-size: 12px;
+}
+
+.titulos_enlaces{
+    font-size: 13px;
+}
+
+#contenedor_grafica{
+    height: 250px;
+}
+
+
+/*Nuevo*/
+.subtitulo_tipo{
+    font-size: 11px;
+}
+
+.nombre_empresa{
+    font-size: 13px;
+}
+
+.fechas_encabezado{
+    font-size: 11px;
+}
+
+.text_pregunta{
+    font-size: 10px;
+}
+
+.fuente_encabezado{
+    font-size: 11px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.margin_inferior{
+    border-bottom: 1px solid #eee;
+}

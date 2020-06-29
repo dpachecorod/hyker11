@@ -1,0 +1,21 @@
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+.a_icon {
+  display: flex!important;
+  float: right;
+}
+
+.btn-success {
+  margin-left: 7px!important; 
+}

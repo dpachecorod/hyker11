@@ -1,0 +1,102 @@
+/* DIRTY Responsive pricing table CSS */
+
+/* 
+- make mobile switch sticky
+*/
+/** {
+  box-sizing:border-box;
+  padding:0;
+  margin:0;
+   outline: 0;
+}
+body { 
+  font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+  font-size:14px;
+  padding:14px;
+}*/
+.text_center {
+  text-align: center;
+}
+article.comparativa {
+  margin-top: 40px;
+  width:100%;
+  position:relative;
+}
+#sistemas_part ul {
+  display:flex;
+  top:0px;
+  z-index:10;
+  padding-bottom:14px;
+}
+#sistemas_part li {
+  list-style:none;
+  flex:1;
+}
+#sistemas_part li:last-child {
+  border-right:1px solid #DDD;
+}
+#sistemas_part button {
+  width:100%;
+  border: 1px solid #DDD;
+  border-right:0;
+  border-top:0;
+  padding: 10px;
+  background:#FFF;
+  font-size:14px;
+  font-weight:bold;
+  height:60px;
+  color:#999
+}
+#sistemas_part li.active button {
+  background:#F5F5F5;
+  color:#000;
+}
+#sistemas_part table { border-collapse:collapse; table-layout:fixed; margin: auto; /* width:100%;*/ }
+#sistemas_part th { background:#F5F5F5; display:none; }
+#sistemas_part td, #sistemas_part th {
+  height:53px;
+}
+#sistemas_part td, #sistemas_part th { border:1px solid #DDD; padding:10px !important; empty-cells:show; }
+/* #sistemas_part td, #sistemas_part th {
+  text-align:left;
+} */
+#sistemas_part td + #sistemas_part td, #sistemas_part th + #sistemas_part th {
+  text-align:center;
+  display:none;
+}
+#sistemas_part td.default {
+  display:table-cell;
+}
+#sistemas_part .bg-purple {
+  border-top:3px solid #A32362;
+}
+#sistemas_part .bg-blue {
+  border-top:3px solid #0097CF;
+}
+#sistemas_part .sep {
+  background:#F5F5F5;
+}
+#sistemas_part .txt-l { font-size:28px; font-weight:bold; }
+#sistemas_part .txt-top { position:relative; top:-9px; left:-2px; }
+#sistemas_part .check { font-size:18px; color:#2CA01C; }
+#sistemas_part .times { font-size:18px; color:#f80404; }
+#sistemas_part .hiden {
+  border:0;
+  background:none;
+}
+
+@media (min-width: 640px) {
+  #sistemas_part ul {
+    display:none;
+  }
+  #sistemas_part td, #sistemas_part th {
+    display:table-cell !important;
+  }
+  #sistemas_part td, #sistemas_part th {
+    width: 330px;
+  
+  }
+  #sistemas_part td + #sistemas_part td, #sistemas_part th + #sistemas_part th {
+    width: auto;
+  }
+}

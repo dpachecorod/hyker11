@@ -1,0 +1,87 @@
+.card-header {
+    cursor: pointer;
+}
+
+div.diagnostico_2btn {
+  padding: 0px 20% 0px 20%;
+}
+
+button.btn_diagn {
+  display: flex!important;
+}
+
+
+
+/* Customizar radio button */
+.radio_pregunta {
+  left: 11px;
+  height: 16px;
+  width: 16px;
+}
+
+/* The container */
+.container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+/* Hide the browser's default radio button */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Create a custom radio button */
+.checkmark {
+  z-index: -5;
+  position: absolute;
+  top: 0;
+  left: 11px;
+  height: 16px;
+  width: 16px;
+  background-color: white;
+  border: 2px solid gray;
+  border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+  background-color: white;
+  border: 2px solid orange;
+}
+
+/* When the radio button is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  background-color: white;
+  border: 2px solid orange;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.container .checkmark:after {
+ 	top: 3px;
+	left: 3px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: orange;
+}
