@@ -1,8 +1,8 @@
 <?php
 $servername = "localhost";
-$username = "usuario_bd";
-$password = "*******";
-$dbname = "nombre_bd";
+$username = "root";
+$password = "";
+$dbname = "hiker";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);
