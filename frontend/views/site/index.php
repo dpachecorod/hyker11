@@ -10,9 +10,6 @@ use yii\bootstrap\ActiveForm;
 
 use common\models\PaquetesCaracteristicas;
 
-\TomLutzenberger\GoogleTagManager\GoogleTagManager::widget(); 
-\TomLutzenberger\GoogleAnalytics\GoogleAnalytics::widget();
-
 $widgetSlidesInicio = ListView::begin([
     'dataProvider' => $slidesInicioDataProvider,
     'options' => [
