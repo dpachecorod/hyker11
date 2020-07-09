@@ -35,3 +35,7 @@ phpunit.phar
 /.vagrant
 
 # ignore generated files
+/frontend/sessions/*
+/environments/dev/common/config/main-local.php
+/environments/dev/common/config/test-local.php
+/environments/prod/common/config/main-local.php
