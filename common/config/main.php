@@ -13,9 +13,9 @@ return [
         ],
     ],
     'modules' => [
-    'sitemap' => [
-        'class' => 'sitemap\Sitemap',
-    ],
+	    'sitemap' => [
+        	'class' => 'himiklab\sitemap\Sitemap',
+    	],
         'urls'=> [
             [
                 'loc' => '/site/tema?id=12',
