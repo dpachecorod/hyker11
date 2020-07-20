@@ -12,6 +12,11 @@ return [
             'class' => 'yii\caching\FileCache',
         ],
     ],
+    'urlManager' => [
+        'rules' => [
+            ['pattern' => 'sitemap', 'route' => 'frontend/web/index', 'suffix' => '.xml'],
+        ],
+    ],
     'modules' => [
         'sitemap' => [
             'class' => 'himiklab\sitemap\Sitemap',
