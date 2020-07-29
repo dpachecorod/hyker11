@@ -13,6 +13,7 @@ use common\models\PaquetesCaracteristicas;
 \TomLutzenberger\GoogleTagManager\GoogleTagManager::widget(); 
 \TomLutzenberger\GoogleAnalytics\GoogleAnalytics::widget();
 
+
 $widgetSlidesInicio = ListView::begin([
     'dataProvider' => $slidesInicioDataProvider,
     'options' => [
@@ -56,6 +57,34 @@ $this->registerCssFile('@web/css/site/pricing.css');
 
 $this->title = 'Hiker 11';
 ?>
+
+<!-- Load Facebook SDK for JavaScript -->
+<div id="fb-root"></div>
+<script>
+    window.fbAsyncInit = function() {
+        FB.init({
+            xfbml            : true,
+            version          : 'v7.0'
+          });
+        };
+
+    (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/es_LA/sdk/xfbml.customerchat.js';
+        fjs.parentNode.insertBefore(js, fjs);
+      }(document, 'script', 'facebook-jssdk'));
+</script>
+
+<!-- Your Chat Plugin code -->
+<div class="fb-customerchat"
+    attribution=setup_tool
+    page_id="347446522691178"
+    theme_color="#ff7e29"
+    logged_in_greeting="¡Hola! ¿Cómo podemos ayudarte?"
+    logged_out_greeting="¡Hola! ¿Cómo podemos ayudarte?">
+</div>
 
 <!--  Banner Part Start  -->
 <section id="banner_part">
@@ -235,3 +264,14 @@ $this->title = 'Hiker 11';
     </div>
 </section>
 <!--  Contact Part End  -->
+<!--  Links Redes Start  -->
+<section id="links_redes">
+    <link rel="stylesheet" href="backend\web\css\site\redes_sociales.css"/>
+    <div class="redes">
+        <ul class="sociales">
+            <li><a href="https://www.facebook.com/Hiker11-262073271389635/"><img src="backend\web\images\Redes_sociales\blackfb.png" width="45" height="45"/></a></li>
+            <li><a href="https://www.twitter.com/"><img src="backend\web\images\Redes_sociales\blacktw.png" width="45" height="45"/></a></li>
+         </ul>
+    </div>
+</section>
+<!--  Links Redes End  -->

@@ -9,19 +9,31 @@ use yii\helpers\Html;
 
 $this->title = $name;
 ?>
+<style>
+body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}
+</style>
 <div class="site-error">
+    <br><br><br><br><br>
 
     <h1><?= Html::encode($this->title) ?></h1>
 
-    <div class="alert alert-danger">
-        <?= nl2br(Html::encode($message)) ?>
-    </div>
-
     <p>
-        The above error occurred while the Web server was processing your request.
+        Este error ha ocurrido mientras el servidor procesaba su solicitud.
     </p>
     <p>
-        Please contact us if you think this is a server error. Thank you.
+        Favor de contactarnos si piensa que es un error del servidor.
     </p>
 
 </div>
