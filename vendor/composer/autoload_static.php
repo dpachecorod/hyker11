@@ -7,9 +7,9 @@ namespace Composer\Autoload;
 class ComposerStaticInit89f26191fc1c12c96dc4fb19b279bce7
 {
     public static $files = array (
+        '2cffec82183ee1cea088009cef9a6fc3' => __DIR__ . '/..' . '/ezyang/htmlpurifier/library/HTMLPurifier.composer.php',
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
-        '2cffec82183ee1cea088009cef9a6fc3' => __DIR__ . '/..' . '/ezyang/htmlpurifier/library/HTMLPurifier.composer.php',
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         'a0edc8309cc5e1d60e3047b5df6b7052' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/functions_include.php',
         'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
@@ -34,6 +34,14 @@ class ComposerStaticInit89f26191fc1c12c96dc4fb19b279bce7
         array (
             'phpDocumentor\\Reflection\\' => 25,
         ),
+        'h' => 
+        array (
+            'himiklab\\sitemap\\' => 17,
+        ),
+        'e' => 
+        array (
+            'execut\\robotsTxt\\' => 17,
+        ),
         'c' => 
         array (
             'cebe\\markdown\\' => 14,
@@ -41,6 +49,11 @@ class ComposerStaticInit89f26191fc1c12c96dc4fb19b279bce7
         'W' => 
         array (
             'Webmozart\\Assert\\' => 17,
+        ),
+        'T' => 
+        array (
+            'TomLutzenberger\\GoogleTagManager\\' => 33,
+            'TomLutzenberger\\GoogleAnalytics\\' => 32,
         ),
         'S' => 
         array (
@@ -124,6 +137,14 @@ class ComposerStaticInit89f26191fc1c12c96dc4fb19b279bce7
             1 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
             2 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
         ),
+        'himiklab\\sitemap\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/himiklab/yii2-sitemap-module',
+        ),
+        'execut\\robotsTxt\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/execut/yii2-robots-txt',
+        ),
         'cebe\\markdown\\' => 
         array (
             0 => __DIR__ . '/..' . '/cebe/markdown',
@@ -131,6 +152,14 @@ class ComposerStaticInit89f26191fc1c12c96dc4fb19b279bce7
         'Webmozart\\Assert\\' => 
         array (
             0 => __DIR__ . '/..' . '/webmozart/assert/src',
+        ),
+        'TomLutzenberger\\GoogleTagManager\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/tomlutzenberger/yii2-googletagmanager/src',
+        ),
+        'TomLutzenberger\\GoogleAnalytics\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/tomlutzenberger/yii2-googleanalytics/src',
         ),
         'Symfony\\Polyfill\\Mbstring\\' => 
         array (
