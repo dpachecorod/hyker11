@@ -62,7 +62,7 @@ $this->title = 'Hiker 11';
 <div id="fb-root"></div>
 <script>
     window.fbAsyncInit = function() {
-        FB.init({
+          FB.init({
             xfbml            : true,
             version          : 'v7.0'
           });
@@ -80,8 +80,8 @@ $this->title = 'Hiker 11';
 <!-- Your Chat Plugin code -->
 <div class="fb-customerchat"
     attribution=setup_tool
-    page_id="347446522691178"
-    theme_color="#ff7e29"
+    page_id="262073271389635"
+    theme_color="#ffc300"
     logged_in_greeting="¡Hola! ¿Cómo podemos ayudarte?"
     logged_out_greeting="¡Hola! ¿Cómo podemos ayudarte?">
 </div>
@@ -270,7 +270,7 @@ $this->title = 'Hiker 11';
     <div class="redes">
         <ul class="sociales">
             <li><a href="https://www.facebook.com/Hiker11-262073271389635/"><img src="backend\web\images\Redes_sociales\blackfb.png" width="45" height="45"/></a></li>
-            <li><a href="https://www.twitter.com/"><img src="backend\web\images\Redes_sociales\blacktw.png" width="45" height="45"/></a></li>
+            <li><a href="https://www.linkedin.com/company/hiker11/"><img src="backend\web\images\Redes_sociales\linkedin.png" width="45" height="45"/></a></li>
          </ul>
     </div>
 </section>
