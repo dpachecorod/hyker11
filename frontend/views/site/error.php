@@ -11,7 +11,7 @@ $this->title = $name;
 ?>
 <style>
 body {
-  background-color: lightblue;
+  background-color: lightgrey;
 }
 
 h1 {
