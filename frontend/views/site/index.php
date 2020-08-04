@@ -268,9 +268,9 @@ $this->title = 'Hiker 11';
 <section id="links_redes">
     <link rel="stylesheet" href="backend\web\css\site\redes_sociales.css"/>
     <div class="redes">
-        <ul class="sociales">
-            <li><a href="https://www.facebook.com/Hiker11-262073271389635/"><img src="backend\web\images\Redes_sociales\blackfb.png" width="45" height="45"/></a></li>
-            <li><a href="https://www.linkedin.com/company/hiker11/"><img src="backend\web\images\Redes_sociales\linkedin.png" width="45" height="45"/></a></li>
+        <ul class="sociales" style="padding-left: 0px">
+            <li><a href="https://www.facebook.com/Hiker11-262073271389635/"><i class="fa fa-facebook-official fa-3x" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/company/hiker11/"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a></li>
          </ul>
     </div>
 </section>
