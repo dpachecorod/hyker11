@@ -93,11 +93,11 @@ $web_hiker_7 = WebHiker::findOne('7');
                     <div class="collapse navbar-collapse" id="nav_list">
                         <ul class="nav navbar-nav navbar-right">
                             <li class="active"><a href="#header_part"><?= $web_hiker_1->nombre ?></a></li>
-                            <li><a href="#about_part"><?= $web_hiker_2->nombre ?></a></li>
-                            <li><a href="#service_part"><?= $web_hiker_3->nombre ?></a></li>
-                            <li><a href="#sistemas_part"><?= $web_hiker_4->nombre ?></a></li>
-                            <li><a href="#blog_part"><?= $web_hiker_5->nombre ?></a></li>
-                            <li><a href="#contact_part"><?= $web_hiker_6->nombre ?></a></li>
+                            <li><a href="/#about_part"><?= $web_hiker_2->nombre ?></a></li>
+                            <li><a href="/#service_part"><?= $web_hiker_3->nombre ?></a></li>
+                            <li><a href="/#sistemas_part"><?= $web_hiker_4->nombre ?></a></li>
+                            <li><a href="/#blog_part"><?= $web_hiker_5->nombre ?></a></li>
+                            <li><a href="/#contact_part"><?= $web_hiker_6->nombre ?></a></li>
                             <li><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal"><?= $web_hiker_7->nombre ?></a></li>
                         </ul>
                     </div>
