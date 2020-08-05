@@ -122,7 +122,7 @@ class Clientes extends \yii\db\ActiveRecord
             }
             $calificacion = ((($total_ingresos * 100) / $sector->ingresos) + (($total_trabajadores * 100) / $sector->trabajadores) + ($total_diagnostico)) / 3;
 
-            if($total_diagnostico > 0){
+            if($total_diagnostico >= 0){
                 if($calificacion >= $sector->mi_min && $calificacion < $sector->mi_max){
                     return 'Micro empresa';
                 }else{
@@ -133,10 +133,10 @@ class Clientes extends \yii\db\ActiveRecord
                     }
                 }
             }else{
-                return '-';
+                return '1';
             }
         }else{
-            return '-';
+            return '2';
         }
     }
 

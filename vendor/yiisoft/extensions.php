@@ -48,4 +48,40 @@ return array (
       '@yii/faker' => $vendorDir . '/yiisoft/yii2-faker',
     ),
   ),
+  'execut/yii2-robots-txt' => 
+  array (
+    'name' => 'execut/yii2-robots-txt',
+    'version' => '9999999-dev',
+    'alias' => 
+    array (
+      '@execut/robotsTxt' => $vendorDir . '/execut/yii2-robots-txt',
+    ),
+  ),
+  'himiklab/yii2-sitemap-module' => 
+  array (
+    'name' => 'himiklab/yii2-sitemap-module',
+    'version' => '1.2.1.0',
+    'alias' => 
+    array (
+      '@himiklab/sitemap' => $vendorDir . '/himiklab/yii2-sitemap-module',
+    ),
+  ),
+  'tomlutzenberger/yii2-googleanalytics' => 
+  array (
+    'name' => 'tomlutzenberger/yii2-googleanalytics',
+    'version' => '1.0.0.0',
+    'alias' => 
+    array (
+      '@TomLutzenberger/GoogleAnalytics' => $vendorDir . '/tomlutzenberger/yii2-googleanalytics/src',
+    ),
+  ),
+  'tomlutzenberger/yii2-googletagmanager' => 
+  array (
+    'name' => 'tomlutzenberger/yii2-googletagmanager',
+    'version' => '1.0.0.0',
+    'alias' => 
+    array (
+      '@TomLutzenberger/GoogleTagManager' => $vendorDir . '/tomlutzenberger/yii2-googletagmanager/src',
+    ),
+  ),
 );

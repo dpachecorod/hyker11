@@ -80,6 +80,7 @@ class SeccionesDiagnostico extends \yii\db\ActiveRecord
             $total_preguntas++;
             $valor_acumulado += $respuesta->valor;
         }
+
         return round(($valor_acumulado / $total_preguntas), 2);
     }
 }
