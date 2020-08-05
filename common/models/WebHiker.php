@@ -50,7 +50,7 @@ class WebHiker extends \yii\db\ActiveRecord
 
     public function enviarRegistroCorreo($variables)
     {
-        $email = Yii::$app->mailer->compose('registro', [
+	$email = Yii::$app->mailer->compose('registro', [
             'nombre' => $variables['nombre'],
             'correo' => $variables['correo'],
             'empresa' => $variables['empresa'],
@@ -60,7 +60,7 @@ class WebHiker extends \yii\db\ActiveRecord
         ])
         ->setTo('planeacion@hiker11.com')
         ->setFrom([Yii::$app->params['adminEmail'] => "Hiker11"])
-        ->setSubject('Bienvenido');
+       ->setSubject('Bienvenido');
 
         $email->send();
     }

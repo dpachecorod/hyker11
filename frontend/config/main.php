@@ -81,11 +81,11 @@ return [
             'useFileTransport' => false,// antes era true
             'transport' => [
                 'class' => 'Swift_SmtpTransport',
-                'host' => 'mail.ejemplo.com',
-                'username' => 'ejemplo@correo.com',
-                'password' => '*********',
-                'port' => '25',
-                //'encryption' => 'tls',
+                'host' => 'smtp.zoho.com',
+                'username' => 'planeacion@hiker11.com',
+                'password' => 'J6nb63*\\',
+                'port' => '587',
+                'encryption' => 'tls',
             ],
         ],
 		// 'urlManager' => [
