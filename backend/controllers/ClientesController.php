@@ -64,13 +64,15 @@ class ClientesController extends Controller
                 'clientesDataProvider' => $clientesDataProvider,
             ]);
           }
+          
 
 
         } catch (\Exception $exception) {
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
-
+                $statusCode = 404;
+                $name = "";
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
         }
@@ -137,6 +139,8 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
+                $statusCode = 401;
+                $name = "";
 
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
@@ -173,6 +177,8 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
+                $statusCode = 402;
+                $name = "";
 
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
@@ -198,9 +204,11 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
-
+                $statusCode = 403;
+                $name = "";
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
         }
     }
 }
+

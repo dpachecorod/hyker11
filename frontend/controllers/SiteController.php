@@ -21,6 +21,7 @@ use common\models\PaquetesSistemas;
 use common\models\CaracteristicasSistemas;
 use common\models\Temas;
 use common\models\WebHiker;
+use common\models\Paquetes;
 
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
@@ -47,6 +48,10 @@ class SiteController extends Controller
                         'roles' => ['@'],
                     ],
                 ],
+                'denyCallback' => function($rule, $action){
+                    var_dump($action);
+                    //return $action->controller->redirect('login');
+                },
             ],
             'verbs' => [
                 'class' => VerbFilter::className(),
@@ -169,18 +174,9 @@ class SiteController extends Controller
 
         $model = new ClientesLoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-
-
             $usuario = UsuariosClientes::findOne(\Yii::$app->user->getId());
-
             Yii::$app->session['tipo'] = $usuario->id_tipo_cliente;
-
-            /*echo "<pre>";
-            print_r($permisos_array);
-            exit();*/
-
             Yii::$app->session->setFlash('success', 'Sesión iniciada, bienvenido.');
-
             return $this->redirect(['plataforma/index']);
             //return $this->goBack();
         } else {
@@ -191,8 +187,9 @@ class SiteController extends Controller
             /*return $this->render('login', [
                 'model' => $model,
             ]);*/
-            return $this->redirect(['site/index']);
+            return $this->redirect(['plataforma/index']);
         }
+       
     }
 
 
@@ -257,4 +254,22 @@ class SiteController extends Controller
             'model' => $model,
         ]);
     }
+    public function actionPaquetes()
+    {
+        // obtener los paquetes y mandarlos a la vista
+        $paquetes = Paquetes::find()
+            ->where('eliminado = 0' )
+            ->all();
+
+        return $this->render('paquetes', ['paquetes' =>$paquetes] );
+    }
+    public function actionPruebapack()
+    {
+        return $this->render('pruebapack');
+    }
+    // public function actionLogin2()
+    // {
+    //     return $this->renderPartial('login');
+    // }
+
 }

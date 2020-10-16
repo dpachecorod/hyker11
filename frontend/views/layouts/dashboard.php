@@ -67,7 +67,7 @@ DashboardAsset::register($this);
                 <div class="row pt-2 pb-2">
                     <div class="col-sm-9">
                         <h4 class="page-title"><?= $this->title ?></h4>
-                        <?php if(count($this->params['breadcrumbs']) > 1){ ?>
+                        <?php if(isset($this->params['breadcrumbs']) && count($this->params['breadcrumbs']) > 1){ ?>
                             <ol class="breadcrumb">
                                 <?php for ($i = 0; $i < count($this->params['breadcrumbs']) - 1; $i++) { 
                                     echo '<li class="breadcrumb-item"><a href="'.Url::to([$this->params['ruta_breadcrumbs'][$i]]).'">'.$this->params['breadcrumbs'][$i].'</a></li>';
@@ -77,7 +77,7 @@ DashboardAsset::register($this);
                         <?php } ?>
                     </div>
                     <div class="col-sm-3">
-                        <?php if(count($this->params['opciones']) > 0){ ?>
+                        <?php if(isset($this->params['opciones']) && count($this->params['opciones']) > 0){ ?>
                             <?php if(count($this->params['opciones']) > 1){ ?>
                                 <div class="btn-group float-sm-right">
                                     <a<?= $this->params['id_opciones'][0] != '' ? ' id="'.$this->params['id_opciones'][0].'"' : '' ?> href="<?= $this->params['ruta_opciones'][0] != 'javascript:void(0)' ? Url::to([$this->params['ruta_opciones'][0]]) : $this->params['ruta_opciones'][0] ?>" class="btn btn-success waves-effect waves-light"><i class="<?= $this->params['icono_opciones'][0] ?> mr-1"></i> <?= $this->params['opciones'][0] ?></a>

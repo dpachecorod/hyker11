@@ -141,6 +141,9 @@ $this->title = 'Hiker 11';
                 <div class="sistemas_encabezado section_head">
                     <h2 class="pagina"><?= $web_hiker_4->titulo ?></h2>
                     <p><?= $sistemas->descripcion ?></p>
+                    <form method="get" action="\site\paquetes">
+                        <button type="submit" style="background-color: #FCAC45; color: white;">Conoce Nuestros Paquetes</button>
+                    </form>
                         
                     <!-- DIRTY Responsive pricing table HTML -->
 

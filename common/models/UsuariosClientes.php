@@ -6,6 +6,9 @@ use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
+use common\models\Suscripciones;
+use common\models\OpenPayManager;
+
 
 /**
  * Clientes model
@@ -25,6 +28,7 @@ class UsuariosClientes extends ActiveRecord implements IdentityInterface
 {
     const STATUS_DELETED = 0;
     const STATUS_ACTIVE = 10;
+    public $suscripcion;
 
 
     /**
@@ -117,6 +121,7 @@ class UsuariosClientes extends ActiveRecord implements IdentityInterface
         $expire = Yii::$app->params['user.passwordResetTokenExpire'];
         return $timestamp + $expire >= time();
     }
+    
 
     /**
      * {@inheritdoc}
@@ -238,6 +243,31 @@ class UsuariosClientes extends ActiveRecord implements IdentityInterface
     {
         $cliente = Clientes::findOne($this->id_cliente);
         return $cliente;
+    }
+
+
+    public function obtenerSuscripcion()
+    {
+        if($this->suscripcion == null){
+            $cliente = $this->obtenerCliente();
+            $suscripcion = Suscripciones::find()->where(['id_cliente' => $cliente->id])->one();
+            $opManager = new OpenPayManager();
+            $this->suscripcion = $opManager->getSubscription($cliente->id_openpay, $suscripcion->id_openpay);
+        }
+        return $this->suscripcion;
+    }
+
+    public function suscripcionValida(){
+        $sub = $this->obtenerSuscripcion();
+        if(is_string ($sub)) return false;
+        switch ($sub->status) {
+            case 'active':return true;
+            case 'trial':return true;
+            case 'past_due':return true;
+            case 'unpaid':return false;
+            case 'cancelled':return false;
+            default:return false;
+        }
     }
 
     public function obtenerTipoCliente()

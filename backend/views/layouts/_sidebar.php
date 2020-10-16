@@ -13,6 +13,7 @@ $session = Yii::$app->session;
 
 ?>
 
+
 <!--Start sidebar-wrapper-->
 <div id="sidebar-wrapper" data-simplebar="" data-simplebar-auto-hide="true">
 	<div class="brand-logo">
@@ -65,6 +66,14 @@ $session = Yii::$app->session;
 					<li><a href="<?= Url::to(['site/perfil']) ?>" class="waves-effect"><i class="zmdi zmdi-account"></i> <span>Perfil</span></a></li>
 				<?php
 				}
+				
+				if ($key == 148) {
+					$bandera = 0;?>
+					<li><a href="#" class="waves-effect">
+						<i class="zmdi zmdi-view-web"></i> <span>Suscripciones</span><i class="fa fa-angle-left pull-right"></i>
+					</a>
+				<?php
+				}
 				if ($key == 8) {
 					$bandera = 0;?>
 					<li><a href="#" class="waves-effect">
@@ -86,7 +95,6 @@ $session = Yii::$app->session;
 					</a>
 				<?php
 				}
-
 				$cont = count($f1);
 				foreach ($f1 as $key2 => $f2) {
 

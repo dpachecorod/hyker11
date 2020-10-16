@@ -1,0 +1,17 @@
+@charset "US-ASCII";
+.openpay {
+    float: right;
+    padding-top: 16px;
+}
+.openpay div.logo {
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    font-size: 12px;
+    font-weight: 400;
+}
+.openpay div.shield {
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    font-size: 12px;
+    font-weight: 400;
+}

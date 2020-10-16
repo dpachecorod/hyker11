@@ -17,6 +17,12 @@ use common\models\Clientes;
 use common\models\Sectores;
 use common\models\Planeaciones;
 use common\models\PlaneacionMeses;
+use frontend\models\SignupForm;
+use frontend\models\AddCardForm;
+use common\models\ClientesLoginForm;
+use common\models\Paquetes;
+use common\models\Suscripciones;
+use common\models\OpenPayManager;
 
 class PlataformaController extends Controller
 {
@@ -30,11 +36,15 @@ class PlataformaController extends Controller
                 'class' => AccessControl::className(),
                 'rules' => [
                     [
-                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente'],
+                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
                 ],
+                'denyCallback' => function($rule, $action){
+                    return $action->controller->redirect('login');
+                },
+                'except'=> ['registro','login','signup','auth','card'],
             ],
             'verbs' => [
                 'class' => VerbFilter::className(),
@@ -69,7 +79,32 @@ class PlataformaController extends Controller
             'seccion' => $seccion,
         ]);
     }
+    public function actionAuth()
+    {
+        /*if (!Yii::$app->user->isGuest) {
+            //return $this->goHome();
+            return $this->renderPartial('login', [
+                
+            ]);
+        }*/
+        $model = new ClientesLoginForm();
+        if ($model->load(Yii::$app->request->post()) && $model->login()) {
+            $usuario = UsuariosClientes::findOne(\Yii::$app->user->getId());
+            Yii::$app->session['tipo'] = $usuario->id_tipo_cliente;
+            Yii::$app->session->setFlash('success', 'Sesión iniciada, bienvenido.');
+            return $this->redirect(['plataforma/index']);
+            //return $this->goBack();
+        } else {
+            $model->password = '';
 
+            Yii::$app->session->setFlash('error', 'Datos de acceso incorrectos.');
+
+            return $this->renderPartial('login', [
+                'model' => $model,
+            ]);
+        }
+       
+    }
     public function actionPerfil()
     {
         $usuario = UsuariosClientes::findOne(\Yii::$app->user->getId());
@@ -297,5 +332,82 @@ class PlataformaController extends Controller
             print_r($json);
             exit();
         }
+    }
+    public function actionSignup()
+    {
+        $model = new SignupForm();
+        if ($model->load(Yii::$app->request->post())) {
+            $user = $model->signup();
+            if ( $user ) {
+                if (Yii::$app->getUser()->login($user)) {
+                    $this->layout = 'dashboard_sb';
+                    $seccion = SeccionesHiker::findOne('1');
+
+                    return $this->render('index', [
+                        'seccion' => $seccion,
+                    ]);
+                }
+            }
+        }
+
+        return $this->renderPartial('registro', [
+        'model' => $model,
+        ]);
+    }
+
+    public function actionLogin()
+    {
+        return $this->renderPartial('login');
+    }
+    public function actionRegistro()
+    {
+        return $this->renderPartial('registro');
+        
+    }
+    public function actionPagoform()
+    {
+        // return $this->renderPartial('pagoform');
+        return "hola";
+        
+    }
+    public function actionCard()
+    {
+        return $this->render('card');
+    }
+    public function actionSuscripcion(){
+        $cliente = Clientes::findOne(Yii::$app->user->identity->id_cliente);
+        $suscrip = Suscripciones::find()->where(['id_cliente' => $cliente->id])->one();
+        $data = array();
+        $isSuscriptionDetected = false;
+        if(is_null($suscrip) || !Yii::$app->user->identity->suscripcionValida()){
+            $paquetes = Paquetes::find() ->where('eliminado = 0' )->orderBY(['precio' => SORT_ASC]) ->all();
+            $data['paquetes'] = $paquetes;
+        }else{
+            $paquete = Paquetes::findOne( $suscrip->id_paquete);
+            $isSuscriptionDetected = true;
+            $data['paquete'] = $paquete;
+            $op = new OpenPayManager();
+            $suscrip = $op->getSubscription($cliente->id_openpay,$suscrip->id_openpay);
+            $data['suscripcion'] = $suscrip;
+        }
+        $data['isSuscriptionDetected'] = $isSuscriptionDetected;
+        return $this->render('suscripcion', $data);
+    }
+
+    public function actionAddcard(){
+        $model = new AddCardForm();
+        if ($model->load(Yii::$app->request->post())) {
+            $suscrip = $model->save();
+            if($suscrip == true){
+                return $this->redirect(['plataforma/suscripcion']);
+            }
+        }
+        $paquetes = Paquetes::find()
+        ->where('eliminado = 0' )->orderBY(['precio' => SORT_ASC])
+        ->all();
+        $isSuscriptionDetected = false;
+        return $this->render('suscripcion', ['paquetes' =>$paquetes, 'isSuscriptionDetected' => $isSuscriptionDetected,
+            'model' => $model,'error' => $suscrip
+        ]);
     }
 }

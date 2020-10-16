@@ -32,7 +32,7 @@ class Clientes extends \yii\db\ActiveRecord
     {
         return [
             [['id', 'id_sector', 'eliminado'], 'integer'],
-            [['nombre', 'ingresos', 'trabajadores', 'fecha_registro'], 'string'],
+            [['nombre', 'ingresos', 'trabajadores', 'fecha_registro',"id_openpay"], 'string'],
         ];
     }
 
@@ -84,6 +84,7 @@ class Clientes extends \yii\db\ActiveRecord
             mkdir(Yii::getAlias(Yii::$app->basePath.'/web/images/clientes/'.$this->id), 0755);
         }
     }
+    
 
     public function deleteImage()
     {

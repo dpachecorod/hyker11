@@ -6,7 +6,7 @@ Yii::setAlias('@console', dirname(dirname(__DIR__)) . '/console');
 
 $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'CLI';
 
-Yii::setAlias('frontendWebroot', 'https://'.$host.'/frontend/');
-Yii::setAlias('backendWebroot', 'https://'.$host.'/backend/');
-Yii::setAlias('frontendRoot', 'https://'.$host.'/');
-Yii::setAlias('backendRoot', 'https://'.$host.'/');
+Yii::setAlias('@frontendWebroot', 'http://'.$host.'/frontend/');
+Yii::setAlias('backendWebroot', 'http://'.$host.'/backend/');
+Yii::setAlias('frontendRoot', 'http://'.$host.'/');
+Yii::setAlias('backendRoot', 'http://'.$host.'/');

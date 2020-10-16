@@ -61,20 +61,23 @@ AppAsset::register($this);
 
 		<div class="content-wrapper">
 			<div class="container-fluid">
+        
 
 				<!-- Breadcrumb-->
 				<div class="row pt-2 pb-2">
 					<div class="col-sm-9">
 						<h4 class="page-title"><?= $this->title ?></h4>
 						<ol class="breadcrumb">
+                            <?php if(isset($this->params['breadcrumbs'])){ ?>
 							<?php for ($i = 0; $i < count($this->params['breadcrumbs']) - 1; $i++) {
-                                echo '<li class="breadcrumb-item"><a href="'.Url::to([$this->params['ruta_breadcrumbs'][$i]]).'">'.$this->params['breadcrumbs'][$i].'</a></li>';
-                            } ?>
+                                    echo '<li class="breadcrumb-item"><a href="'.Url::to([$this->params['ruta_breadcrumbs'][$i]]).'">'.$this->params['breadcrumbs'][$i].'</a></li>';
+                                } ?>
                             <li class="breadcrumb-item active"><?= $this->params['breadcrumbs'][count($this->params['breadcrumbs']) - 1] ?></li>
+                            <?php } ?>
 						</ol>
 					</div>
 					<div class="col-sm-3">
-						<?php if(count($this->params['opciones']) > 0){ ?>
+						<?php if(isset($this->params['opciones']) && count($this->params['opciones']) > 0){ ?>
 							<?php if(count($this->params['opciones']) > 1){ ?>
 								<div class="btn-group float-sm-right">
 									<a href="<?= Url::to([$this->params['ruta_opciones'][0]]) ?>" class="btn btn-success waves-effect waves-light"><i class="<?= $this->params['icono_opciones'][0] ?> mr-1"></i> <?= $this->params['opciones'][0] ?></a>
