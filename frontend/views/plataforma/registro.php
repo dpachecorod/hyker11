@@ -54,7 +54,7 @@ if(!isset($model)){
       </div>
     </div> -->
 
-
+    
     <div class="container h-100">
       <div class="d-flex justify-content-center h-100">
           <div class="user_card">
@@ -67,30 +67,31 @@ if(!isset($model)){
               <div></div>
               <div class="d-flex justify-content-center form_container">
                   <?php $form = ActiveForm::begin(['action' => ['plataforma/signup'], 'id' => 'login-form']);?>
-                  <div class="input-group mb-3">
-                          <?=$form->field($model, 'empresa', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Empresa"])->label(false);?>
+                      <div class="input-group mb-3">
+                          <?=$form->field($model, 'empresa')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Empresa"])->label(false);?>
+                      </div>
+                      <?php $sectores = [1=>"industria", 2=>"comercio", 3=>"servicios", 4=>"tecnologia"]?>
+                      <div class="input-group mb-3">
+                        <?=$form->field($model, 'sector')->dropDownList($sectores, ['class' => 'fondo_gris form-control input_user','prompt' => 'Sector empresa' ])->label(false);?>
                       </div>
                       <div class="input-group mb-3">
-                          <?=$form->field($model, 'sector', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Sector"])->label(false);?>
+                          <?=$form->field($model, 'trabajadores')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Trbajadores"])->label(false);?>
                       </div>
                       <div class="input-group mb-3">
-                          <?=$form->field($model, 'trabajadores', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Trbajadores"])->label(false);?>
+                          <?=$form->field($model, 'nombre')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Nombre"])->label(false);?>
                       </div>
                       <div class="input-group mb-3">
-                          <?=$form->field($model, 'nombre', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Nombre"])->label(false);?>
-                      </div>
-                      <div class="input-group mb-3">
-                          <?=$form->field($model, 'apellido', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Apellido"])->label(false);?>
+                          <?=$form->field($model, 'apellido')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Apellido"])->label(false);?>
                       </div>
 
-                  <div class="input-group mb-3">
-                          <?=$form->field($model, 'email', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Correo Electronico"])->label(false);?>
+                      <div class="input-group mb-3">
+                          <?=$form->field($model, 'email')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Correo Electronico"])->label(false);?>
                       </div>
                       <div class="input-group mb-3">
-                          <?=$form->field($model, 'username', ['template' => '{input}', 'options' => ['tag' => false]])->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Usuario"])->label(false);?>
+                          <?=$form->field($model, 'username')->textInput(['class' => 'fondo_gris form-control input_user','placeholder'=>"Usuario"])->label(false);?>
                       </div>
                       <div class="input-group mb-3">
-                          <?=$form->field($model, 'password', ['template' => '{input}', 'options' => ['tag' => false]])->passwordInput(['class' => 'fondo_gris form-control input_pass','placeholder'=>"Contrasena"])->label(false);?>
+                          <?=$form->field($model, 'password')->passwordInput(['class' => 'fondo_gris form-control input_pass','placeholder'=>"Contrasena"])->label(false);?>
                       </div>
                       <div class="d-flex justify-content-center mb-2 login_container">
                           <?=Html::submitButton('Crear Cuenta', ['class' => 'btn login_btn', 'name' => 'login-button'])?>
@@ -103,3 +104,5 @@ if(!isset($model)){
   <?php $this->endBody();?>
 </body>
 <?php $this->endPage();?>
+
+

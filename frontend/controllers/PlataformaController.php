@@ -36,7 +36,7 @@ class PlataformaController extends Controller
                 'class' => AccessControl::className(),
                 'rules' => [
                     [
-                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard'],
+                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard','cancelarsusc'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -396,18 +396,52 @@ class PlataformaController extends Controller
 
     public function actionAddcard(){
         $model = new AddCardForm();
+        $suscrip = "";
         if ($model->load(Yii::$app->request->post())) {
             $suscrip = $model->save();
-            if($suscrip == true){
+            if(!is_string($suscrip) && $suscrip == true){
+                Yii::$app->session->setFlash('success', 'Tu suscripción se creó de manera exitosa');
                 return $this->redirect(['plataforma/suscripcion']);
             }
         }
         $paquetes = Paquetes::find()
         ->where('eliminado = 0' )->orderBY(['precio' => SORT_ASC])
         ->all();
+        $selectedPackage = null;
+        foreach ($paquetes as $key => $value) {
+            if($value->id_paquete == $model->paquete_id){
+                $selectedPackage = $value;
+            }
+        }
         $isSuscriptionDetected = false;
         return $this->render('suscripcion', ['paquetes' =>$paquetes, 'isSuscriptionDetected' => $isSuscriptionDetected,
-            'model' => $model,'error' => $suscrip
+            'model' => $model,'openpayError' => $suscrip, 'step'=>2, 'selectedPackage' => $selectedPackage
         ]);
+    }
+    public function actionCancelarsusc(){
+        $opManager = new OpenPayManager();
+        $cliente = Yii::$app->user->identity->obtenerCliente();
+        $suscrip = Yii::$app->user->identity->getLocalSuscription();
+        $respuesta = $opManager->cancelarSuscripcion($cliente->id_openpay, $suscrip->id_openpay);
+        if(!is_string($respuesta)){
+            Yii::$app->session->setFlash('error', $respuesta);
+        }else{
+            Yii::$app->session->setFlash('success', 'Tu suscripción se cancelo correctamente');
+        }
+        return $this->actionSuscripcion();
+    }
+
+    public function beforeAction($action) {
+        if($action->actionMethod != "actionAddcard") return parent::beforeAction($action);
+        if ($formTokenValue = Yii::$app->request->post("token-param")) {
+            $sessionTokenValue = Yii::$app->session->get("token-param");
+            if ($formTokenValue != $sessionTokenValue ) {
+                return false;
+            }else{
+                Yii::$app->session->remove("token-param");
+                return parent::beforeAction($action);
+            }
+        }
+    
     }
 }

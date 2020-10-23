@@ -106,3 +106,12 @@
 {
     text-align:left;
 }
+.errorMessage
+{
+    text-align:center;
+    font-size:20px;
+}
+
+.alert-danger{
+    background-color: #CA0B00;
+}

@@ -1,10 +1,12 @@
 <?php
+use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use frontend\models\AddCardForm;
 use yii\helpers\Html;
 if (!isset($model)) {
     $model = new AddCardForm();
 }
+
  $this->title = 'Suscripción';
  
  if (!$isSuscriptionDetected ) {?>
@@ -15,7 +17,7 @@ if (!isset($model)) {
     <p id="currentStepIndicator"></p>
     <div id="firstStepContainer" class="steps-container">
         <h4>Selecciona el plan ideal para tu organización</h4>
-        <p>Cambia a un plan inferior o superior en cualquier momento.</p><br><br>
+        <p>Elige el plan que sea de tu interés en función del numero de usuarios que van a participar en tu participación.</p><br><br>
         <table class="table" style="border: none !important;">
             <thead>
                 <tr style="border-top: hidden;">
@@ -67,7 +69,7 @@ if (!isset($model)) {
             </tbody>
         </table>
         <br><br>
-        <p style="font-size:small;">La disponibilidad del contenido en HD (720p), Full HD (1080p), Ultra HD (4K) y HDR depende de tu servicio de internet y del dispositivo en uso. No todo el contenido está disponible en HD, Full HD, Ultra HD o HDR. Consulta los Términos de uso para obtener más información.</p>
+        <p style="font-size:small;">Hiker11 es un sistema de gestión de planeación estratégica que te permite dar seguimiento a tu planeación, te recomendamos que tus directores, gerentes y responsables de área tengan acceso al sistema, ya que te permitirá tener mayor control de tu equipo. Si requieres un proceso presencial de implementación y consultoría estratégica, contáctanos para entender tus necesidades.</p>
         <br>
         <button class="btn btn-next col-md-6 offset-md-3 continueBtn">Continuar</button>
     </div>
@@ -77,8 +79,15 @@ if (!isset($model)) {
             <h4 class="col-10">Configura tu pago</h4>
             <button class="col-2 btn backBtn">Regresar</button>
         </div>
-        <p>Ingresa el método de pago que desaes utilizar como pago predeterminado. El cargo del costo del paquete seleccionado se hara automaticamente cada mes.</p>
+        <p>Ingresa el método de pago de tu preferencia, recuerda que se harán cargos automáticos de manera mensual, y que podrás cancelar tu suscripción cuando así lo deseas.</p>
         <br>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-6 offset-lg-3 alert alert-danger">
+                <p class="errorMessage">
+                    <?php if(isset($openpayError)){ 
+                        echo $openpayError;
+                    }?>
+                </p>
+            </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-8 offset-lg-2 ">
                 <div>
                     <div class="col-md-12 card active">
@@ -86,6 +95,7 @@ if (!isset($model)) {
                         <?php $form = ActiveForm::begin(['action' => ['plataforma/addcard'],'id' => 'payment-form']);?>
                         <!-- <form action="addcard" method="POST" id="payment-form" style="padding-top:36px; padding-bottom:36px;"> -->
                             <input type="hidden" name="token_id" id="token_id">
+                            <?= $model->getHiddenFormTokenField();?>
                             <?= $form->field($model, 'paquete_id')->hiddenInput(['value'=>'abc value', 'id'=>'paquete_id_form'])->label(false); ?>
                             <div class="container">
                                 <div class="container">
@@ -177,8 +187,7 @@ if (!isset($model)) {
                     </div>
                 </div>
                 <div class="extrea-info">
-                    <p style="padding-top:8px">Hiker11 está obligado por ley a recaudar los impuestos sobre las transacciones de las compras realizadas en determinadas jurisdicciones fiscales.</p>
-                    <p>Al completar la compra, aceptas estas Condiciones de uso.</p>
+                    <p style="padding-top:8px">Al completar la compra se aceptan las condiciones de uso del sistema y el manejo de información de conformidad a nuestro aviso de privacidad.</p>
                 </div>
                 <?= Html::submitButton('Realizar Pago', ['class' => 'btn pay-button col-12', 'name' => 'login-button']); ?>
             </div>
@@ -241,78 +250,94 @@ if (!isset($model)) {
         <h5>Detalles de suscripcion</h5><br>
         <div class="col-12">
             <div class="row elementos seccion">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <p>Membresia</p>
-                    <button class="btn btn-primary">Cancelar Membresia</button>
                 </div>
-                <div class="col-md-4">
-                    <p>Email</p>
-                    <p>Password</p>
-                </div>
-                <div class="col-md-4">
+                <div class="col-md-6"> 
+                    <a id="cancelSuscripBtn" class="btn btn-primary">Cancelar Membresia</a>
                 </div>
             </div>
             <div class="row elementos seccion">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <p>Detalles del Plan</p>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <div>
                         <p>Nombre: <?php echo $paquete->nombre;?></p>
                         <p>Usuarios: <?php echo $paquete->max_users;?></p>
                         <P>Precio: $<?php echo $paquete->precio;?></p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <p class="rightElements">Cambiar Plan</p><br>
-                </div>
             </div>
             <div class="row elementos seccion">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <p>Proximo Pago</p>
                 </div>
-                <div class="col-md-4">
-                    <p><?php echo $suscripcion->charge_date;?></p>
+                <div class="col-md-6">
+                    <p><?php if(is_object($suscripcion)) echo $suscripcion->charge_date;?></p>
                 </div>
             </div>
             <div class="row elementos seccion">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <p>Metodo de pago</p>
                 </div>
-                <div class="col-md-4">
-                    <p><?php echo $suscripcion->card->brand;?> <?php echo $suscripcion->card->card_number;?></p>
-                </div>
-                <div class="col-md-4">
-                    <p class="rightElements">Cambiar metodo de pago</p><br>
+                <div class="col-md-6">
+                    <p><?php if(is_object($suscripcion)) echo $suscripcion->card->brand;?> <?php if(is_object($suscripcion)) echo $suscripcion->card->card_number;?></p>
                 </div>
             </div>
             <div class="row elementos seccion">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <p>Estatus</p>
                 </div>
-                <div class="col-md-4">
-                    <p><?php echo $suscripcion->status;?></p>
+                <div class="col-md-6">
+                    <p><?php if(is_object($suscripcion))  echo $suscripcion->status; else echo "Cuenta gratuita"?></p>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                 </div>
             </div>
         </div>
     </div>
 <?php }?>
+
+
+<div class="modal fade" id="modalConfirmarEliminar">
+	<div class="modal-dialog">
+		<div class="modal-content border-warning">
+			<div class="modal-header bg-warning">
+				<h5 class="modal-title text-white">Cancelar Suscripción</h5>
+				<button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<p>¿Estas seguro de que deseas cancelar tu suscripción?</p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i> NO</button>
+				<a id="btn_eliminar" href="<?= Url::to(['plataforma/cancelarsusc']) ?>" class="btn btn-success"><i class="fa fa-check-square-o"></i> SI</a>
+			</div>
+		</div>
+	</div>
+</div>
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
 
 <script>
 
-var step = 1;
-var selectedPackageId = 0;
-var selectedPrice = 0;
-var selectedPackageName = ""
-var selectedMaxUsers = 0
+var step = <?php if(isset($step)) echo $step; else echo 1;?>;
+var selectedPackageId = <?php if(isset($selectedPackage)) echo $selectedPackage->id_paquete; else echo 0;?>;
+var selectedPrice =  <?php if(isset($selectedPackage)) echo $selectedPackage->precio; else echo 0;?>;
+var selectedPackageName =  "<?php if(isset($selectedPackage)) echo $selectedPackage->nombre; else echo "-";?>";
+var selectedMaxUsers = <?php if(isset($selectedPackage)) echo $selectedPackage->max_users; else echo 0;?>;
+console.log(selectedPackageName)
 
 $( document ).ready(function() {
     hiddeAllSteps()
     onStepChenged()
-    selectFirst()
+    loadPackage()
+
+    $("#cancelSuscripBtn").click(function(){
+	    $('#modalConfirmarEliminar').modal('show');
+    });
 
     $(".selectPackageBtn").click(function(){
         selectedPackageId = $(this).attr("selectedPackageId")
@@ -322,13 +347,20 @@ $( document ).ready(function() {
         onSelectedPackage()
     });
     $(".continueBtn").click(function(){
+        loadPackage()
+        step = 2;
+        onStepChenged()
+    });
+
+    function loadPackage(){
+        if(selectedPackageId == 0) selectFirst()
         $('#paquete_id_form').val(selectedPackageId)
         $("#selectedPackageDescription").text(selectedPackageName)
         $("#selectedPackageDescription2").text("$"+selectedPrice+"/mes")
         $("#selectedPackageDescription3").text(selectedMaxUsers)
-        step = 2;
-        onStepChenged()
-    });
+        onSelectedPackage()
+    }
+
     function onSelectedPackage(){
         removeSelectedStyles()
         addSelectedStyleForSelectedPackage()

@@ -251,19 +251,42 @@ class UsuariosClientes extends ActiveRecord implements IdentityInterface
         if($this->suscripcion == null){
             $cliente = $this->obtenerCliente();
             $suscripcion = Suscripciones::find()->where(['id_cliente' => $cliente->id])->one();
+            if($suscripcion == null){
+                return "No tiene suscripcion";
+            }
+
+            if($suscripcion->id_openpay == "FREE"){
+                return ["status" => "free"];
+            }
             $opManager = new OpenPayManager();
             $this->suscripcion = $opManager->getSubscription($cliente->id_openpay, $suscripcion->id_openpay);
         }
         return $this->suscripcion;
     }
 
+    public function getLocalSuscription(){
+        $cliente = $this->obtenerCliente();
+        $suscripcion = Suscripciones::find()->where(['id_cliente' => $cliente->id])->one();
+        if($suscripcion == null){
+            return "No tiene suscripcion";
+        }
+        return $suscripcion;
+    }
+
     public function suscripcionValida(){
         $sub = $this->obtenerSuscripcion();
-        if(is_string ($sub)) return false;
-        switch ($sub->status) {
+        if(is_string($sub)) return false;
+       $status = "";
+       if (is_object($sub)){
+           $status = $sub->status;
+       }else if(isset($sub["status"])){
+           $status = $sub["status"];
+       }
+       switch ($status) {
             case 'active':return true;
             case 'trial':return true;
             case 'past_due':return true;
+            case 'free':return true;
             case 'unpaid':return false;
             case 'cancelled':return false;
             default:return false;

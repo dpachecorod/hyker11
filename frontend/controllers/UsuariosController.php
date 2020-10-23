@@ -13,6 +13,7 @@ use yii\filters\VerbFilter;
 
 use common\models\UsuariosClientes;
 use common\models\TiposClientes;
+use common\models\Paquetes;
 
 /**
  * UsuariosController implements the CRUD actions for UsuariosClientes model.
@@ -57,14 +58,30 @@ class UsuariosController extends Controller
             ],
         ]);
 
+        $suscp = Yii::$app->user->getIdentity()->getLocalSuscription();
+        $paquete = Paquetes::findOne($suscp->id_paquete);
+
         return $this->render('index', [
             'usuariosDataProvider' => $usuariosDataProvider,
+            'maxUsers' => $paquete->max_users,
+            'currentUsers'=> UsuariosClientes::find()->where('id_cliente = '.\Yii::$app->user->getIdentity()->id_cliente.' AND status = 10')->count()
         ]);
     }
 
     public function actionNuevo()
     {
+
+
         if(isset($_POST['guardar'])){
+            $suscp = Yii::$app->user->getIdentity()->getLocalSuscription();
+            $paquete = Paquetes::findOne($suscp->id_paquete);
+            $max = $paquete->max_users;
+            $actuales = UsuariosClientes::find()->where('id_cliente = '.\Yii::$app->user->getIdentity()->id_cliente.' AND status = 10')->count();
+            if($actuales >= $max){
+                Yii::$app->session->setFlash('error', 'Lo siento, has alcanzado tu limite de usuarios.');
+                return $this->redirect(['usuarios/index']);
+            }
+
             $usuario = new UsuariosClientes();
 
             $usuario_existente = UsuariosClientes::find()->where('username LIKE "'.$_POST['username'].'"')->one();

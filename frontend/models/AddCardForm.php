@@ -3,6 +3,7 @@ namespace frontend\models;
 
 use Yii;
 use yii\base\Model;
+use yii\helpers\Html;
 use common\models\OpenPayManager;
 use common\models\Clientes;
 use common\models\Paquetes;
@@ -57,7 +58,7 @@ class AddCardForm extends Model
         $cliente = Clientes::findOne(Yii::$app->user->identity->id_cliente);
         $opManager = new OpenPayManager();
         $card = $opManager->addCard($cliente->id_openpay, $this->titular, $this->numero_tarjeta, $this->mes_expiracion,$this->ano_expiracion, $this->codigo_seguridad);
-        if(!is_null($card) && $card !== "" && !is_null($card->id)){
+        if(!is_null($card) && $card !== "" && !is_string($card)){
             $paquete = Paquetes::findOne($this->paquete_id);
             $suscrip = $opManager->addSubscription($cliente->id_openpay, $paquete->openpay_id, $card->id);
             if(!is_null($suscrip->id)){
@@ -75,5 +76,13 @@ class AddCardForm extends Model
         }else{
             return $card;
         }
+    }
+
+    public function getHiddenFormTokenField() {
+        $token = Yii::$app->getSecurity()->generateRandomString();
+        $token = str_replace('+', '.', base64_encode($token));
+    
+        Yii::$app->session->set("token-param", $token);;
+        return Html::hiddenInput("token-param", $token);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 namespace frontend\models;
-
+use Yii;
 use yii\base\Model;
 use common\models\UsuariosClientes;
 use common\models\Clientes;
@@ -31,12 +31,11 @@ class SignupForm extends Model
         return [
             ['username', 'trim'],
             ['username', 'required'],
-            ['username', 'unique', 'targetClass' => '\common\models\Usuarios', 'message' => 'This username has already been taken.'],
+            ['username', 'unique', 'targetClass' => '\common\models\UsuariosClientes', 'message' => 'Este nombre de usuario no esta disponible'],
             ['username', 'string', 'min' => 2, 'max' => 255],
 
             ['nombre', 'trim'],
             ['nombre', 'required'],
-            ['nombre', 'unique', 'targetClass' => '\common\models\Usuarios', 'message' => 'This usernombre has already been taken.'],
             ['nombre', 'string', 'min' => 2, 'max' => 255],
 
             ['empresa', 'trim'],
@@ -45,7 +44,6 @@ class SignupForm extends Model
 
             ['sector', 'trim'],
             ['sector', 'required'],
-            ['sector', 'string', 'min' => 2, 'max' => 255],
 
             ['trabajadores', 'trim'],
             ['trabajadores', 'required'],
@@ -53,14 +51,13 @@ class SignupForm extends Model
 
             ['apellido', 'trim'],
             ['apellido', 'required'],
-            ['apellido', 'unique', 'targetClass' => '\common\models\Usuarios', 'message' => 'This username has already been taken.'],
             ['apellido', 'string', 'min' => 2, 'max' => 255],
 
             ['email', 'trim'],
             ['email', 'required'],
             ['email', 'email'],
             ['email', 'string', 'max' => 255],
-            ['email', 'unique', 'targetClass' => '\common\models\Usuarios', 'message' => 'This email address has already been taken.'],
+            ['email', 'unique', 'targetClass' => '\common\models\UsuariosClientes', 'message' => 'El email ingresado ya ha sido utilizado'],
 
             ['password', 'required'],
             ['password', 'string', 'min' => 6],
@@ -80,11 +77,12 @@ class SignupForm extends Model
         $cliente = new Clientes();
         $cliente->nombre = $this->empresa;
         $cliente->trabajadores = $this->trabajadores;
-        $cliente->id_sector = 1;
+        $cliente->id_sector = $this->sector;
         $cliente->id_tipo_empresa = 2;
         $cliente->fecha_registro = date('Y-m-d');
         $opManager = new OpenPayManager();
         $opManagerC = $opManager->createCustomer($cliente->nombre,$this->email);
+        if(is_string($opManagerC)){return null;}
         $cliente->id_openpay = $opManagerC->id;
 
         if($cliente->save()){
@@ -110,19 +108,31 @@ class SignupForm extends Model
             }
 
             $planeacion->save(false);
-            $user = new UsuariosClientes();
-            $user->id_cliente = $cliente->id;
-            $user->username = $this->username;
-            $user->email = $this->email;
-            $user->nombre = $this->nombre;
-            $user->id_tipo_cliente = 1;
-            $user->setPassword($this->password);
-            $user->generateAuthKey();
-            $user->save();
-            return  $user;
-        }else{return null;}
+            
+            try {
+                $user = new UsuariosClientes();
+                $user->id_cliente = $cliente->id;
+                $user->username = $this->username;
+                $user->email = $this->email;
+                $user->nombre = $this->nombre;
+                $user->id_tipo_cliente = 1;
+                $user->setPassword($this->password);
+                $user->generateAuthKey();
+                if($user->save()){
+                    Yii::$app->session['tipo'] = $user->id_tipo_cliente;
+                    Yii::$app->session->setFlash('success', 'Sesión iniciada, bienvenido.');
+                    return $user;
+                }
+            } catch (\yii\db\IntegrityException $e) {
+                $cliente->delete();
+            }
+                
+        }
+        return null;
 
 
         
     }
 }
+
+

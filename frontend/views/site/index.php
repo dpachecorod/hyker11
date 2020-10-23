@@ -54,6 +54,7 @@ $widgetAprende = ListView::begin([
 ]);
 
 $this->registerCssFile('@web/css/site/pricing.css');
+$this->registerCssFile('@web/css/site/paquetes.css');
 
 $this->title = 'Hiker 11';
 ?>
@@ -141,45 +142,31 @@ $this->title = 'Hiker 11';
                 <div class="sistemas_encabezado section_head">
                     <h2 class="pagina"><?= $web_hiker_4->titulo ?></h2>
                     <p><?= $sistemas->descripcion ?></p>
-                    <form method="get" action="\site\paquetes">
-                        <button type="submit" style="background-color: #FCAC45; color: white;">Conoce Nuestros Paquetes</button>
-                    </form>
-                        
-                    <!-- DIRTY Responsive pricing table HTML -->
-
-                    <article class="comparativa">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th class="hiden"></th>
-                                    <?php foreach ($paquetes as $paquete) { ?>
-                                        <th class="text_center" style="border-top:3px solid <?= $paquete->color ?>; background: <?= $paquete->color ?>;"><?= $paquete->nombre ?></th>
-                                    <?php } ?>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($caracteristicas as $key_caracteristica => $caracteristica) { ?>
-                                    <tr<?= $key_caracteristica % 2 == 0 ? ' class="sep"' : '' ?>>
-                                        <td><?= $caracteristica->nombre ?></td>
-                                        <?php
-                                            foreach ($paquetes as $paquete) {
-                                                $paquete_caracteristica = PaquetesCaracteristicas::find()->where('id_paquete = '.$paquete->id.' AND id_caracteristica = '.$caracteristica->id.' AND eliminado = 0')->one();
-                                                
-                                                $clase_caracteristica = 'times';
-                                                if($paquete_caracteristica){
-                                                    if($paquete_caracteristica->tipo == '1'){
-                                                        $clase_caracteristica = 'check';
-                                                    }
-                                                }
-                                        ?>
-                                            <td class="text_center"><span class="<?= $clase_caracteristica ?>"><i class="fa fa-<?= $clase_caracteristica ?>"></i></span></td>
-                                        <?php } ?>
-                                    </tr>
-                                <?php } ?>
-                            </tbody>
-                        </table>
-                    </article>
-
+                    <div class="col-12">
+                        <div class="row ">
+                            <?php for($i = 0; $i <  count($paquetes); $i++) { ?>
+                                <?php $value = $paquetes[$i]; ?>
+                                <div class="col-md-6">
+                                    <div class="pricing-table-p">
+                                        <h3 class="pricing-title"><?php echo $value->nombre;?></h3>
+                                        <div class="price">$<?php echo $value->precio;?> MXN/mes</div>
+                                        <!-- Lista de Caracteristicas / Propiedades -->
+                                        <ul class="table-list col-md-12">
+                                            <li>1 a <?php echo $value->max_users;?> <span>Usuarios</span></li>
+                                            <li>Acceso <span class="unlimited">ilimitado</span></li>
+                                            <li>Consultor <span>incluido</span></li>
+                                            <li><?php echo $value->trial_time;?> días <span>gratis</span></li>
+                                        </ul>
+                                        <!-- Contratar / Comprar -->
+                                        <div class="table-buy">
+                                            <p><?php echo $value->precio;?><sup>$/ mes</sup></p>
+                                            <a href="/plataforma/login" class="pricing-action">Comprar</a>
+                                        </div>
+                                    </div>       
+                                </div>
+                            <?php } ?>
+                        </div>
+                    </div> 
                 </div>
             </div>
         </div>

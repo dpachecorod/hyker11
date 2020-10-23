@@ -15,6 +15,8 @@ use common\models\Clientes;
 use common\models\Sectores;
 use common\models\Planeaciones;
 use common\models\UsuariosClientes;
+use common\models\Suscripciones;
+use common\models\Paquetes;
 
 /**
  * ClientesController implements the CRUD actions for Clientes model.
@@ -94,6 +96,20 @@ class ClientesController extends Controller
 
                 $cliente->save(false);
 
+
+
+                $paquetes = Paquetes::find()
+                        ->where('eliminado = 0' )
+                        ->orderBY(['precio' => SORT_ASC])
+                        ->all();
+
+                $suscripN = new Suscripciones();
+                $suscripN->id_paquete = $paquetes[0]->id_paquete;
+                $suscripN->id_cliente = $cliente->id;
+                $suscripN->id_openpay = "FREE";
+                $suscripN->save(false);
+                
+
                 $planeacion = new Planeaciones();
 
                 $planeacion->id_cliente = $cliente->id;
@@ -122,7 +138,6 @@ class ClientesController extends Controller
                 }
 
                 $planeacion->save(false);
-
 
                 return $this->redirect(['clientes/index']);
             }

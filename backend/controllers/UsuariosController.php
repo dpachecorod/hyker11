@@ -63,14 +63,16 @@ class UsuariosController extends Controller
 
 
         } catch (\Exception $exception) {
+            var_dump($exception);
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
 
-                return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
+                //return $this->render('../site/error', ['exception' => $exception, 'statusCode' => 404, 'name' => "No name", 'message' => $message, 'flag' => $flag]);
             }
         }
     }
+
 
     public function actionNuevo()
     {

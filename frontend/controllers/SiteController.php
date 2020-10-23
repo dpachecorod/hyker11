@@ -98,7 +98,9 @@ class SiteController extends Controller
         $registrate = Registrate::findOne('1');
 
         $sistemas = Sistemas::findOne('1');
-        $paquetes = PaquetesSistemas::find()->where('eliminado = 0')->all();
+        $paquetes = Paquetes::find()
+        ->where('eliminado = 0' )
+        ->all();
         $caracteristicas = CaracteristicasSistemas::find()->where('eliminado = 0')->all();
 
         $modeloTemas = Temas::find()->where('eliminado = 0');
