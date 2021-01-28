@@ -221,12 +221,13 @@ class MotorController extends Controller
       $total = new Validaciones();
 
       if ($total->valores(2) == true) {
-        try {
+        //try {
           $planeacion = \Yii::$app->user->getIdentity()->obtenerPlaneacion();
           $tipoUsuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
           // $resp_areas_motor = RespuestasAreasMotor::find()->where('id_planeacion = '.$planeacion->id.' and eliminado = 0')->all();
 
           $respuestas_areas_motor = RespuestasAreasMotor::find()->where('id_planeacion = '.$planeacion->id.' AND id_area != 0 AND eliminado = 0')->all();
+          
           $cont = count($respuestas_areas_motor);
           $query = new Query;
             $query->select([
@@ -249,11 +250,12 @@ class MotorController extends Controller
               'tipo_usuario' => $tipoUsuario,
               'indicadores' => $indicadores,
               'planeacion' => $planeacion,
-              'cont' => $cont,
+              'cont' => 0,
           ]);
-        } catch (\Exception $e) {
+        /*} catch (\Exception $e) {
+          //var_dump($e);
           echo 'Excepción capturada: ',  $e->getMessage(), "\n";
-        }
+        }*/
 
       } else {
         return $this->redirect(['/valores/instrucciones']);

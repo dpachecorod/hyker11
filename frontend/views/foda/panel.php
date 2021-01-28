@@ -43,8 +43,25 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 		<div class="card mb-0" style="background-image: url('<?= Url::to("@web/images/logo_color_wbk.png") ?>'); background-repeat: no-repeat; background-position: 50% 50%;">
 			<div class="card-body p-0">
 				<div class="row">
-					<?php foreach ($areas as $key_area => $area) { ?>
-						<div class="col-lg-6 <?= ($key_area + 1) % 2 == 0 ? 'pl-0' : 'pr-0' ?>">
+					<?php foreach ($areas as $key_area => $area) { if ($key_area >= 2) continue; ?>
+						<div class="col-6 <?= ($key_area + 1) % 2 == 0 ? 'pl-0' : 'pr-0' ?>">
+							<div id="contenedor_area_<?= $area->id ?>" class="card mb-0 contenedor_area" style="background-color: rgb(<?= $area->color ?>,0.5) !important;">
+								<div id="area_<?= $area->id ?>" class="card-body area_btn">
+									<div class="">
+										<h4 class="mb-0"><?= $area->nombre ?> <span class="float-right"><i class="fa <?= $area->icono ?>"></i></span></h4>
+									</div>
+									<div class="text-center font-weight-bold fuente_foda">
+										<?= substr($area->nombre, 0, 1) ?>
+									</div>
+								</div>
+							</div>
+						</div>
+					<?php } ?>
+				</div>
+					
+				<div class="row">
+					<?php foreach ($areas as $key_area => $area) { if ($key_area <= 1) continue; ?>
+						<div class="col-6 <?= ($key_area + 1) % 2 == 0 ? 'pl-0' : 'pr-0' ?>">
 							<div id="contenedor_area_<?= $area->id ?>" class="card mb-0 contenedor_area" style="background-color: rgb(<?= $area->color ?>,0.5) !important;">
 								<div id="area_<?= $area->id ?>" class="card-body area_btn">
 									<div class="">
@@ -148,7 +165,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<input type="hidden" id="id_area_eleccion_1" name="id_area">
 					<input type="hidden" name="seccion" value="1">
 					<a id="btn_no_hubo_1" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDui('1');"><i class="fa fa-check"></i> Añadir nuevas respuestas</a>
@@ -186,7 +203,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<input type="hidden" id="id_area_eleccion_2" name="id_area">
 					<input type="hidden" name="seccion" value="2">
 					<a id="btn_no_hubo_2" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDui('2');"><i class="fa fa-check"></i> Añadir nuevas respuestas</a>
@@ -224,7 +241,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<input type="hidden" id="id_area_eleccion_3" name="id_area">
 					<input type="hidden" name="seccion" value="3">
 					<a id="btn_no_hubo_3" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDui('3');"><i class="fa fa-check"></i> Añadir nuevas respuestas</a>
@@ -262,7 +279,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<input type="hidden" id="id_area_eleccion_4" name="id_area">
 					<input type="hidden" name="seccion" value="4">
 					<a id="btn_no_hubo_4" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDui('4');"><i class="fa fa-check"></i> Añadir nuevas respuestas</a>
@@ -302,7 +319,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<a id="btn_ver_explicacion_2_1" href="javascript:void(0);" class="btn btn-primary" onclick="abrirExplicacionEditar('1', '1');"><i class="fa fa-check"></i> Mostrar explicación</a>
 					<a id="btn_descartadas_1" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDescartadas('1', '0');"><i class="fa fa-times"></i> </a>
 					<a id="btn_nueva_1" href="javascript:void(0);" class="btn btn-primary" onclick="nuevaOpcion('1');"><i class="fa fa-check"></i> Nueva respuesta</a>
@@ -341,7 +358,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<a id="btn_ver_explicacion_2_2" href="javascript:void(0);" class="btn btn-primary" onclick="abrirExplicacionEditar('2', '1');"><i class="fa fa-check"></i> Mostrar explicación</a>
 					<a id="btn_descartadas_2" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDescartadas('2', '0');"><i class="fa fa-times"></i> </a>
 					<a id="btn_nueva_2" href="javascript:void(0);" class="btn btn-primary" onclick="nuevaOpcion('2');"><i class="fa fa-check"></i> Nueva respuesta</a>
@@ -380,7 +397,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<a id="btn_ver_explicacion_2_3" href="javascript:void(0);" class="btn btn-primary" onclick="abrirExplicacionEditar('3', '1');"><i class="fa fa-check"></i> Mostrar explicación</a>
 					<a id="btn_descartadas_3" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDescartadas('3', '0');"><i class="fa fa-times"></i> </a>
 					<a id="btn_nueva_3" href="javascript:void(0);" class="btn btn-primary" onclick="nuevaOpcion('3');"><i class="fa fa-check"></i> Nueva respuesta</a>
@@ -419,7 +436,7 @@ $this->registerJsFile('@web/js/foda/panel.js', ['depends' => [\yii\web\JqueryAss
 						</tbody>
 					</table>
 				</div>
-				<div class="modal-footer">
+				<div class="">
 					<a id="btn_ver_explicacion_2_4" href="javascript:void(0);" class="btn btn-primary" onclick="abrirExplicacionEditar('4', '1');"><i class="fa fa-check"></i> Mostrar explicación</a>
 					<a id="btn_descartadas_4" href="javascript:void(0);" class="btn btn-warning" onclick="abrirExplicacionDescartadas('4', '0');"><i class="fa fa-times"></i> </a>
 					<a id="btn_nueva_4" href="javascript:void(0);" class="btn btn-primary" onclick="nuevaOpcion('4');"><i class="fa fa-check"></i> Nueva respuesta</a>

@@ -83,7 +83,7 @@ $this->params['ruta_breadcrumbs'][] = 'motor/instrucciones';
     			                <div class="row mt-4">
     			                	<button type="button" id="btn_nueva_area" class="btn btn-success"><i class="zmdi zmdi-plus"></i> Nueva área</button>
     			                </div>
-    		              		<div class="row mt-4" id="contenedor_areas">
+    		              		<div id="contenedor_areas">
     			              		<?= $widgetAreas->renderItems(); ?>
     			              		<?= $widgetNuevasAreas->renderItems(); ?>
     		              		</div>

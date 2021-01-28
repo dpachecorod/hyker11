@@ -59,7 +59,7 @@ $this->params['ruta_breadcrumbs'][] = 'motor/instrucciones';
 						                    <?= $pregunta_duda_2->instrucciones ?>
 						                </div>
 					                <?php } ?>
-				              		<div class="row">
+				              		<div class="">
 					              		<?php foreach ($respuestas_areas_motor as $key_area => $respuesta_area) {
 						              			if($respuesta_area->id_area == '-1'){
 						              				$indicadores = IndicadoresMotor::find()->where('id_area = -1 AND eliminado = 0')->all();
@@ -96,6 +96,7 @@ $this->params['ruta_breadcrumbs'][] = 'motor/instrucciones';
 							              					$key_indicador++;
 							              				}
 							              			?>
+
 			              							<?php foreach ($indicadores_externos as $key_indicador_externo => $indicador_externo) { ?>
 								              			<div class="col-sm-12 col-md-4">
 							              					<div class="icheck-material-primary<?= ($indicador_externo->orden == '1' || $indicador_externo->orden == '2') ? ' check_primero_1' : '' ?>">

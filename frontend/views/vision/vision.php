@@ -52,7 +52,7 @@ $tipo_usuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
 		</div>
 		<div class="card-header bg-warning">¿Cómo nos ven en unos años?</div>
 		<div class="card-body">
-			<div class="row">
+			<!-- <div class="row"> -->
 				<div class="form-group col-lg-12" id="contenedor_3">
 					<h6 class="mt-3"><?= $parametros_vision->pregunta_3 ?><?= $parametros_vision->instrucciones_3 != '' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-3" aria-expanded="false" aria-controls="collapse-duda-3"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
 					<?php if($parametros_vision->instrucciones_3 != ''){ ?>
@@ -102,22 +102,20 @@ $tipo_usuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
 	                <?php } ?>
 					<textarea required class="form-control" name="pregunta_5" rows="3"  <?= $tipo_usuario == 2 ? 'disabled' : 'enabled'?>><?= $vision ? $vision->pregunta_5 : '' ?></textarea>
 				</div>
-			</div>
-		</div>
-		<div class="card-header bg-warning">Versión definitiva a 5 años</div>
-		<div class="card-body">
-			<div class="row">
-				<div class="form-group col-lg-12" id="contenedor_8">
-					<h6 class="mt-3"><?= $parametros_vision->pregunta_8 ?><?= $parametros_vision->instrucciones_8 != '' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-8" aria-expanded="false" aria-controls="collapse-duda-8"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
-					<?php if($parametros_vision->instrucciones_8 != ''){ ?>
-						<div id="collapse-duda-8" class="collapse mb-3" data-parent="#contenedor_8">
-		                    <?= $parametros_vision->instrucciones_8 ?>
-		                </div>
-	                <?php } ?>
-					<textarea required class="form-control" name="vision" rows="3"  <?= $tipo_usuario == 2 ? 'disabled' : 'enabled'?>><?= $vision ? $vision->vision : '' ?></textarea>
+			<!-- </div> -->
+			<div class="card-header bg-warning">Versión definitiva a 5 años</div>
+			<div class="card-body">
+				<div class="row">
+					<div class="form-group col-lg-12" id="contenedor_8">
+						<h6 class="mt-3"><?= $parametros_vision->pregunta_8 ?><?= $parametros_vision->instrucciones_8 != '' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-8" aria-expanded="false" aria-controls="collapse-duda-8"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
+						<?php if($parametros_vision->instrucciones_8 != ''){ ?>
+							<div id="collapse-duda-8" class="collapse mb-3" data-parent="#contenedor_8">
+								<?= $parametros_vision->instrucciones_8 ?>
+							</div>
+						<?php } ?>
+						<textarea required class="form-control" name="vision" rows="3"  <?= $tipo_usuario == 2 ? 'disabled' : 'enabled'?>><?= $vision ? $vision->vision : '' ?></textarea>
+					</div>
 				</div>
-			</div>
-
 			<div class="form-group row mt-3">
 				<div class="col-lg-6 text-right">
 					<?php
