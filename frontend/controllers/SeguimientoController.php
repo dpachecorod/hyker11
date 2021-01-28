@@ -65,6 +65,7 @@ class SeguimientoController extends Controller
                         'roles' => ['@'],
                     ],
                 ],
+		'except' => ['enviar-objetivos', 'enviar-iniciativas', 'enviar-resultados']
             ],
             'verbs' => [
                 'class' => VerbFilter::className(),
@@ -1043,7 +1044,7 @@ class SeguimientoController extends Controller
         //Se busca la configuracion_mes por el id_plnaeacion_mes en base a planeacion_meses y el id_respuesta_objetivo
         //Se mete al array si es que aplica
 
-        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND id_cliente = 23 AND eliminado = 0')->all();
+        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND eliminado = 0')->all();
         foreach ($planeaciones as $planeacion) {
             $responsables = RespuestasObjetivos::find()->select('id_responsable')->distinct()->where('id_planeacion = '.$planeacion->id.' AND seleccionado = 1 AND id_par = 0 AND eliminado = 0')->all();
             foreach ($responsables as $responsable) {
@@ -1064,7 +1065,6 @@ class SeguimientoController extends Controller
                         }
                     }
                 }
-
                 $email = Yii::$app->mailer->compose('recordatorio_objetivo', [
                     'objetivos' => $objetivos_array,
                 ])
@@ -1097,7 +1097,7 @@ class SeguimientoController extends Controller
         //Se busca la configuracion_mes por el id_plnaeacion_mes en base a planeacion_meses y el id_respuesta_objetivo
         //Se mete al array si es que aplica
 
-        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND id_cliente = 18 AND eliminado = 0')->all();
+        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND eliminado = 0')->all();
         foreach ($planeaciones as $planeacion) {
             $responsables = Iniciativas::find()->select(['iniciativas.id_responsable'])
             ->distinct()
@@ -1151,7 +1151,7 @@ class SeguimientoController extends Controller
         //Se busca la configuracion_mes por el id_plnaeacion_mes en base a planeacion_meses y el id_respuesta_objetivo
         //Se mete al array si es que aplica
 
-        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND id_cliente = 23 AND eliminado = 0')->all();
+        $planeaciones = Planeaciones::find()->where('fecha_inicio <= "'.date('Y-m-d').'" AND fecha_fin >= "'.date('Y-m-d').'" AND eliminado = 0')->all();
         foreach ($planeaciones as $planeacion) {
             $responsables = ResultadosIniciativas::find()->select(['resultados_iniciativas.id_responsable'])
             ->distinct()
