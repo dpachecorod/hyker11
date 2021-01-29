@@ -169,7 +169,7 @@ class CompetenciasController extends Controller
                     foreach ($_POST['competencia']['1'] as $id_competencia => $competencia) {
                         $editar_competencia = Competencias::findOne($id_competencia);
                         $editar_competencia->descripcion = $competencia;
-                        // $editar_competencia->importancia = $_POST['valor']['1'][$id_competencia];
+                        $editar_competencia->importancia = $_POST['valor']['1'][$id_competencia];
                         $editar_competencia->eliminado = '0';
                         $editar_competencia->save(false);
                     }
@@ -179,7 +179,7 @@ class CompetenciasController extends Controller
                     foreach ($_POST['competencia']['2'] as $id_competencia => $competencia) {
                         $editar_competencia = Competencias::findOne($id_competencia);
                         $editar_competencia->descripcion = $competencia;
-                        // $editar_competencia->importancia = $_POST['valor']['2'][$id_competencia];
+                        $editar_competencia->importancia = $_POST['valor']['2'][$id_competencia];
                         $editar_competencia->eliminado = '0';
                         $editar_competencia->save(false);
                     }
@@ -189,7 +189,7 @@ class CompetenciasController extends Controller
                     foreach ($_POST['competencia']['3'] as $id_competencia => $competencia) {
                         $editar_competencia = Competencias::findOne($id_competencia);
                         $editar_competencia->descripcion = $competencia;
-                        // $editar_competencia->importancia = $_POST['valor']['3'][$id_competencia];
+                        $editar_competencia->importancia = $_POST['valor']['3'][$id_competencia];
                         $editar_competencia->eliminado = '0';
                         $editar_competencia->save(false);
                     }
@@ -199,7 +199,7 @@ class CompetenciasController extends Controller
                     foreach ($_POST['competencia']['4'] as $id_competencia => $competencia) {
                         $editar_competencia = Competencias::findOne($id_competencia);
                         $editar_competencia->descripcion = $competencia;
-                        // $editar_competencia->importancia = $_POST['valor']['4'][$id_competencia];
+                        $editar_competencia->importancia = $_POST['valor']['4'][$id_competencia];
                         $editar_competencia->eliminado = '0';
                         $editar_competencia->save(false);
                     }

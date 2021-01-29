@@ -8,11 +8,8 @@
     background-color: #D87615;
     color:white;
 }
-.h4, h4
-{
-    padding-bottom:20px;
-}
-.btn-success
+
+.btn-success-susc
 {
     background-color:#D87615;
     border-color:#D87615;
@@ -24,11 +21,6 @@
 .detallesCompra .package-info{
     font-weight: bold;
     text-align: right;
-}
-.row
-{
-    width:100%;
-    flex-wrap: nowrap;
 }
 .drop
 {

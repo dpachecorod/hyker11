@@ -59,7 +59,7 @@ $this->params['ruta_breadcrumbs'][] = 'motor/instrucciones';
 						                    <?= $pregunta_duda_2->instrucciones ?>
 						                </div>
 					                <?php } ?>
-				              		<div class="">
+				              		<div class="row">
 					              		<?php foreach ($respuestas_areas_motor as $key_area => $respuesta_area) {
 						              			if($respuesta_area->id_area == '-1'){
 						              				$indicadores = IndicadoresMotor::find()->where('id_area = -1 AND eliminado = 0')->all();

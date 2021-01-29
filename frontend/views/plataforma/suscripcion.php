@@ -128,8 +128,12 @@ if (!isset($model)) {
                                         <div class="col-md-6">
                                             <!-- <label>Fecha de expiración</label> -->
                                             <div class="row col-12">
-                                                <?= $form->field($model, 'mes_expiracion')->textInput()->label('Mes') ?>    
-                                                <?= $form->field($model, 'ano_expiracion')->textInput()->label('Ano') ?>  
+                                                <div class="col-6">
+                                                    <?= $form->field($model, 'mes_expiracion')->textInput()->label('Mes') ?>    
+                                                </div>
+                                                <div class="col-6">
+                                                    <?= $form->field($model, 'ano_expiracion')->textInput()->label('Ano') ?> 
+                                                </div> 
                                             </div>
                                         </div>
                                         <div class="col-md-6">

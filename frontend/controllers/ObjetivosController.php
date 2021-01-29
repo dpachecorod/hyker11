@@ -879,7 +879,7 @@ class ObjetivosController extends Controller
                     if($respuesta_canvas){
                         // $respuesta_canvas->id_area_canvas = $_POST['id_canvas'][$posicion];
                         $respuesta_canvas->id_area_canvas = $canvas_futuro->id_area;
-                        $respuesta_canvas->id_perspectiva = $_POST['id_perspectiva'][$posicion];
+                        $respuesta_canvas->id_perspectiva = $_POST['id_perspectiva'][0];
                         $respuesta_canvas->eliminado = 0;
                         $respuesta_canvas->save(false);
 
