@@ -21,6 +21,7 @@ use yii\base\Exception;
  */
 class Helpers
 {
+	
   public static function getfunctions($padre){
     //Obtenemos los datos del usuario para saber su "id_tipo_usuario"
     $usuario = \Yii::$app->user->getIdentity();

@@ -25,20 +25,18 @@ $(function () {
 	});
 
 	/* Navbar Scroll js */
-	var my_nav = $(".my_nav"),
-		ofset = my_nav.offset().top;
+	var my_nav = $(".my_nav"), ofset = my_nav.offset().top;
 
 	windo.on('scroll', function () {
 		var scrltop = windo.scrollTop();
-
+		var disableScrl = my_nav.attr("disable_scrl");
+		if(disableScrl) return
 		if (scrltop > 400) {
 			var src_logo = $('#logo_headbar').data('oscuro');
-
 			$('#logo_headbar').attr('src', src_logo);
 			my_nav.addClass("nav_scrl");
 		} else {
 			var src_logo = $('#logo_headbar').data('claro');
-
 			$('#logo_headbar').attr('src', src_logo);
 			my_nav.removeClass("nav_scrl");
 		}

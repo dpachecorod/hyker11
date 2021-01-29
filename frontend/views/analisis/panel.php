@@ -118,7 +118,7 @@ $widgetRespuestas4 = ListView::begin([
 				<!-- Tab panes -->
 				<div class="tab-content">
 					<div id="tabe-5" class="container tab-pane <?= $seccion == '5' ? 'active' : 'fade' ?>">
-						<div class="row">
+						<div class="">
 							<div class="col-lg-12 mt-3">
 								<div class="card table-responsive-agroup">
 									<table class="table table-hover">
@@ -157,7 +157,7 @@ $widgetRespuestas4 = ListView::begin([
 						</div>
 					</div>
 					<div id="tabe-1" class="container tab-pane <?= $seccion == '1' ? 'active' : 'fade' ?>">
-						<div class="row">
+						<div class="">
 
 							<div class="col-lg-12">
 								<h6 class="mt-3"><?= $entorno_1->preguntas ?><?= $entorno_1->tieneInstrucciones() == 'Si' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-'.$entorno_1->id.'" aria-expanded="false" aria-controls="collapse-duda-'.$entorno_1->id.'"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
@@ -167,10 +167,13 @@ $widgetRespuestas4 = ListView::begin([
 	                </div>
                 <?php } ?>
 	            </div>
-
-							<div class="col-lg-12">
-								<div class="btn-group float-sm-right">
-									<a id="btn_nueva_1" href="javascript:void(0)" onclick="prepararNueva('1', '<?= $entorno_1->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+							<div class="row">
+								<div class="col-lg-6">
+								</div>
+								<div class="col-lg-6">
+									<div class="btn-group float-sm-right">
+										<a id="btn_nueva_1" href="javascript:void(0)" onclick="prepararNueva('1', '<?= $entorno_1->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+									</div>
 								</div>
 							</div>
 							<div class="col-lg-12 mt-3">
@@ -203,7 +206,7 @@ $widgetRespuestas4 = ListView::begin([
 						</div>
 					</div>
 					<div id="tabe-2" class="container tab-pane <?= $seccion == '2' ? 'active' : 'fade' ?>">
-						<div class="row">
+						<div class="">
 							<div class="col-lg-12">
 								<h6 class="mt-3"><?= $entorno_2->preguntas ?><?= $entorno_2->tieneInstrucciones() == 'Si' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-'.$entorno_2->id.'" aria-expanded="false" aria-controls="collapse-duda-'.$entorno_2->id.'"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
 								<?php if($entorno_2->tieneInstrucciones()){ ?>
@@ -212,9 +215,13 @@ $widgetRespuestas4 = ListView::begin([
 					                </div>
 				                <?php } ?>
 				            </div>
-							<div class="col-lg-12">
-								<div class="btn-group float-sm-right">
-									<a id="btn_nueva_2" href="javascript:void(0)" onclick="prepararNueva('2', '<?= $entorno_2->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+							<div class="row">
+								<div class="col-lg-6">
+								</div>
+								<div class="col-lg-6">
+									<div class="btn-group float-sm-right">
+										<a id="btn_nueva_2" href="javascript:void(0)" onclick="prepararNueva('2', '<?= $entorno_2->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+									</div>
 								</div>
 							</div>
 							<div class="col-lg-12 mt-3">
@@ -251,7 +258,7 @@ $widgetRespuestas4 = ListView::begin([
 						</div>
 					</div>
 					<div id="tabe-3" class="container tab-pane <?= $seccion == '3' ? 'active' : 'fade' ?>">
-						<div class="row">
+						<div class="">
 							<div class="col-lg-12">
 								<h6 class="mt-3"><?= $entorno_3->preguntas ?><?= $entorno_3->tieneInstrucciones() == 'Si' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-'.$entorno_3->id.'" aria-expanded="false" aria-controls="collapse-duda-'.$entorno_3->id.'"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
 								<?php if($entorno_3->tieneInstrucciones()){ ?>
@@ -260,9 +267,13 @@ $widgetRespuestas4 = ListView::begin([
 					                </div>
 				                <?php } ?>
 				            </div>
-							<div class="col-lg-12">
-								<div class="btn-group float-sm-right">
-									<a id="btn_nueva_3" href="javascript:void(0)" onclick="prepararNueva('3', '<?= $entorno_3->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+							<div class="row">
+								<div class="col-lg-6">
+								</div>
+								<div class="col-lg-6">
+									<div class="btn-group float-sm-right">
+										<a id="btn_nueva_3" href="javascript:void(0)" onclick="prepararNueva('3', '<?= $entorno_3->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+									</div>
 								</div>
 							</div>
 							<div class="col-lg-12 mt-3">
@@ -299,7 +310,7 @@ $widgetRespuestas4 = ListView::begin([
 						</div>
 					</div>
 					<div id="tabe-4" class="container tab-pane <?= $seccion == '4' ? 'active' : 'fade' ?>">
-						<div class="row">
+						<div class="">
 							<div class="col-lg-12">
 								<h6 class="mt-3"><?= $entorno_4->preguntas ?><?= $entorno_4->tieneInstrucciones() == 'Si' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-'.$entorno_4->id.'" aria-expanded="false" aria-controls="collapse-duda-'.$entorno_4->id.'"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
 								<?php if($entorno_4->tieneInstrucciones()){ ?>
@@ -308,9 +319,13 @@ $widgetRespuestas4 = ListView::begin([
 					                </div>
 				                <?php } ?>
 				            </div>
-							<div class="col-lg-12">
-								<div class="btn-group float-sm-right">
-									<a id="btn_nueva_4" href="javascript:void(0)" onclick="prepararNueva('4', '<?= $entorno_4->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+							<div class="row">
+								<div class="col-lg-6">
+								</div>
+								<div class="col-lg-6">
+									<div class="btn-group float-sm-right">
+										<a id="btn_nueva_4" href="javascript:void(0)" onclick="prepararNueva('4', '<?= $entorno_4->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+									</div>
 								</div>
 							</div>
 							<div class="col-lg-12 mt-3">
@@ -366,7 +381,7 @@ $widgetRespuestas4 = ListView::begin([
 				</div>
 				<div class="modal-body">
 					<div class="card p-3">
-						<div class="row">
+						<div class="">
 							<div class="form-group col-lg-12">
 								<label id="label_respuesta" class="col-form-label form-control-label"></label>
 							</div>

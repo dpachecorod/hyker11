@@ -59,7 +59,7 @@ $this->params['ruta_breadcrumbs'][] = 'valores/instrucciones';
 												// exit();
 												foreach ($valores as $key_valor => $valor) { ?>
 													<div id="tabe-<?= $valor['id_valor'] ?>" class="container tab-pane<?= $key_valor == '0' ? ' active' : ' fade' ?>">
-														<div class="row">
+														<!-- <div class="row"> -->
 															<div class="form-group col-lg-12">
 																<label class="form-control-label">¿Como aplicarias este valor con tus clientes?</label>
 																<textarea class="form-control campo_valor" name="clientes[]" rows="2"><?= $valor['clientes'] ?></textarea>
@@ -76,7 +76,7 @@ $this->params['ruta_breadcrumbs'][] = 'valores/instrucciones';
 																<input type="hidden" name="id[]" value="<?= $valor['id'] ? $valor['id']:'0' ?>">
 																<input type="hidden" name="id_valor[]" value="<?= $valor['id_valor'] ?>">
 															</div>
-														</div>
+														<!-- </div> -->
 													</div>
 												<?php } ?>
 											</div>

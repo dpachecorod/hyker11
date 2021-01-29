@@ -32,9 +32,9 @@ article.comparativa {
   list-style:none;
   flex:1;
 }
-#sistemas_part li:last-child {
+/*#sistemas_part li:last-child {
   border-right:1px solid #DDD;
-}
+}*/
 #sistemas_part button {
   width:100%;
   border: 1px solid #DDD;
@@ -86,9 +86,9 @@ article.comparativa {
 }
 
 @media (min-width: 640px) {
-  #sistemas_part ul {
+  /*#sistemas_part ul {
     display:none;
-  }
+  }*/
   #sistemas_part td, #sistemas_part th {
     display:table-cell !important;
   }

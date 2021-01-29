@@ -19,7 +19,7 @@ class AppAsset extends AssetBundle
         'plantilla/css/venobox.css',
         'plantilla/css/style.css?t=1591050683',
         'plantilla/plugins/notifications/css/lobibox.min.css',
-        'plantilla/css/responsive.css',
+        'plantilla/css/responsive.css'
     ];
     public $js = [
         'plantilla/js/jquery-1.12.4.min.js',

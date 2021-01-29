@@ -87,7 +87,7 @@ $this->registerJsFile('@web/js/motor/motor.js', ['depends' => [\yii\web\JqueryAs
 											                    <?= $pregunta_duda_4->instrucciones ?>
 											                </div>
 										                <?php } ?>
-														<textarea class="form-control" name="motor_descripcion"<?= $tipo_usuario == 1 ? '' : 'disabled' ?>><?= $respuesta_motor->descripcion ?></textarea>
+														<textarea class="form-control" name="motor_descripcion"<?= $tipo_usuario == 1 ? '' : 'disabled' ?>><?php if(isset($respuesta_motor->descripcion)){ echo $respuesta_motor->descripcion; }?></textarea>
 													</div>
 			              		</div>
 

@@ -41,7 +41,7 @@ $tipo_usuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
 				<!-- Tab panes -->
 				<div class="tab-content">
 					<div id="tabe-12" class="container tab-pane active">
-						<div class="row">
+						<div class="">
 
 							<div class="col-lg-12">
 								<h6 class="mt-3"><?= $parametros->instrucciones_mision ?><?= $parametros->tieneInstruccionesMision() == 'Si' ? ' <button class="btn btn-link shadow-none collapsed p-0 fuente_pregunta_duda" type="button" data-toggle="collapse" data-target="#collapse-duda-'.$parametros->id.'" aria-expanded="false" aria-controls="collapse-duda-'.$parametros->id.'"><i class="zmdi zmdi-help"></i></button>' : '' ?></h6>
@@ -70,7 +70,9 @@ $tipo_usuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
 												<textarea class="form-control campo_pregunta" name="pregunta_2" rows=2 <?= $tipo_usuario == 2 ? 'disabled' : 'enabled'?>><?= $mision ? $mision->pregunta_2 : '' ?></textarea>
 											</div>
 										</div>
+									</div>
 
+									<div class="row">
 										<div class="col-lg-6 contenedor_cuadro_mision">
 											<div class="form-group cuadro_mision">
 												<label class="form-control-label float_left mb-0"><?= $parametros->pregunta_3 ?></label>

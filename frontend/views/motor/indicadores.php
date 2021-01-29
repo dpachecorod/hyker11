@@ -96,6 +96,7 @@ $this->params['ruta_breadcrumbs'][] = 'motor/instrucciones';
 							              					$key_indicador++;
 							              				}
 							              			?>
+
 			              							<?php foreach ($indicadores_externos as $key_indicador_externo => $indicador_externo) { ?>
 								              			<div class="col-sm-12 col-md-4">
 							              					<div class="icheck-material-primary<?= ($indicador_externo->orden == '1' || $indicador_externo->orden == '2') ? ' check_primero_1' : '' ?>">

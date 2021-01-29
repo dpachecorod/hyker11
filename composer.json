@@ -21,7 +21,8 @@
         "tomlutzenberger/yii2-googletagmanager": "*",
         "tomlutzenberger/yii2-googleanalytics": "*",
         "execut/yii2-robots-txt": "dev-master",
-        "himiklab/yii2-sitemap-module": "*"
+        "himiklab/yii2-sitemap-module": "*",
+        "openpay/sdk": "^2.1"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.0.0",

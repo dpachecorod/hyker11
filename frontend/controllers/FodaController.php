@@ -158,7 +158,7 @@ class FodaController extends Controller
 
         return $this->render('general', [
             'respuestasFoda' => $respuestasFoda,
-            'respuestas0DataProvider' => $respuestas0DataProvider,
+            // 'respuestas0DataProvider' => $respuestas0DataProvider,
             'respuestas1DataProvider' => $respuestas1DataProvider,
             'respuestas2DataProvider' => $respuestas2DataProvider,
             'respuestas3DataProvider' => $respuestas3DataProvider,

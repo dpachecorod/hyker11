@@ -15,7 +15,13 @@ $this->params['breadcrumbs'][] = $this->title;
 $this->params['ruta_breadcrumbs'][] = '';
 $this->params['icon_breadcrumbs'][] = 'icon-stack';
 
+$usuario = \Yii::$app->user->getIdentity();
+
+$session = Yii::$app->session;
+
+$suscIsValid = $usuario->suscripcionValida();
 ?>
+
 
 <!-- Cover area -->
 <div class="profile-cover">
@@ -45,6 +51,8 @@ $this->params['icon_breadcrumbs'][] = 'icon-stack';
 
 <div class="row mt-4">
 	<div class="col-md-12 text-center">
-		<a href="<?= Url::to(['diagnostico/instrucciones']) ?>" class="btn btn-warning waves-effect waves-light m-1">Ir a Diagnóstico Empresarial</a>
+	<?php if($suscIsValid){ ?>
+		<a href="<?= Url::to(['diagnostico/instrucciones'])?>" class="btn btn-warning waves-effect waves-light m-1">Ir a Diagnóstico Empresarial</a>
+	<?php } ?>
 	</div>
 </div>

@@ -19,6 +19,8 @@ class DashboardAsset extends AssetBundle
         'plantilla_2/css/sidebar-menu.css',
         'plantilla_2/plugins/notifications/css/lobibox.min.css',
         'plantilla_2/css/app-style.css',
+        'css/plataforma/card.css',
+        'css/plataforma/suscripcion.css',
     ];
     public $js = [
         //'plantilla_2/js/jquery.min.js',

@@ -124,7 +124,7 @@ $this->params['ruta_breadcrumbs'][] = '';
 						<div class="table-responsive">
 							<table class="table table-hover table-striped">
 								<tbody>                                    
-									<?php if ($mensajesDataProvider->totalCount > 0) { ?>
+									<?php if (isset($dataProvider) && $dataProvider->totalCount > 0) { ?>
 										<?= $widgetMensajes->renderItems(); ?>
 									<?php }else{ ?>
 										Sin mensajes por ahora.

@@ -51,7 +51,8 @@ $tipo_usuario = \Yii::$app->user->getIdentity()->id_tipo_cliente;
 					                </div>
 				                <?php } ?>
 				            </div>
-
+						</div>
+						<div class="row">
 							<div class="col-lg-12 mt-3">
 								<?php $form = ActiveForm::begin(['action' => ['mision/guardar-proposito'], 'enableClientScript' => false]); ?>
 									<div class="row">

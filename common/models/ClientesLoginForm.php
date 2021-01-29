@@ -3,6 +3,7 @@ namespace common\models;
 
 use Yii;
 use yii\base\Model;
+use common\models\Clientes;
 
 /**
  * Login form
@@ -12,7 +13,6 @@ class ClientesLoginForm extends Model
     public $username;
     public $password;
     public $rememberMe = true;
-
     private $_user;
 
 
@@ -42,8 +42,13 @@ class ClientesLoginForm extends Model
     {
         if (!$this->hasErrors()) {
             $user = $this->getUser();
-            if (!$user || !$user->validatePassword($this->password)) {
-                $this->addError($attribute, 'Incorrect username or password.');
+            if(!isset($user)){
+                $this->addError($attribute, 'Incorrect username.'.$this->username);
+            }else{
+
+                if (!$user->validatePassword($this->password)) {
+                    $this->addError($attribute, 'Incorrect password.');
+                }
             }
         }
     }
@@ -71,8 +76,11 @@ class ClientesLoginForm extends Model
     {
         if ($this->_user === null) {
             $this->_user = UsuariosClientes::findByUsername($this->username);
+            if ($this->_user !== null) {
+                $opSuscripcion = $this->_user->obtenerSuscripcion();
+            }
+            
         }
-
         return $this->_user;
     }
 }

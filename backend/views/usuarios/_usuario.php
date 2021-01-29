@@ -7,7 +7,7 @@ $session = Yii::$app->session;
 ?>
 
 <th><?= $model->nombre.' '.$model->apellido ?></th>
-<th><?= $model->obtenerTipoUsuario()->nombre ?></th>
+<th><?php if(isset($model->obtenerTipoUsuario()->nombre)) echo $model->obtenerTipoUsuario()->nombre; ?></th>
 <th><?= $model->email ?></th>
 <th><?= $model->obtenerFechaRegistro() ?></th>
 <td>

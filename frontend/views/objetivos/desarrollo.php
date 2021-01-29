@@ -95,7 +95,7 @@ $contador_objetivos_trabajados = 0;
       	<div class="card">
       		<div class="card-body">
           		<p class="mb-0 font-weight-bold">Motor económico <span class="float-right badge badge-warning">Actual</span></p>
-           		<p class="mb-0 mt-2 small-font"><?= $motor->descripcion ?></p>
+           		<p class="mb-0 mt-2 small-font"><?php if(isset($motor->descripcion) ){ echo $motor->descripcion; }?></p>
         	</div>
       	</div>
  	</div>
@@ -1529,7 +1529,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-                                                  <select class="form-control single-select o1" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+                                                  <select class="form-control single-select o1" name="id_canvas[<?= $respuesta->id ?>]" disabled>
                                                     <option value="0">Selecciona...</option>
                                                     <option value="1">Socios clave</option>
                                                   </select>
@@ -1583,7 +1583,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o2" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o2" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1644,7 +1644,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o3" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o3" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1705,7 +1705,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o4" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o4" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1766,7 +1766,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o5" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o5" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1827,7 +1827,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o6" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o6" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1888,7 +1888,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o7" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o7" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -1949,7 +1949,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o8" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o8" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';
@@ -2010,7 +2010,7 @@ $contador_objetivos_trabajados = 0;
 																		<div id="selects_<?= $respuesta->id ?>" class="collapse<?= $respuesta_objetivo_canvas ? ' show' : '' ?> row">
 														                    <div class="form-group col-sm-6 text-center">
 														                    	<label class="col-form-label form-control-label">Canvas</label>
-														                    	<select class="form-control single-select o9" name="id_canvas[<?= $respuesta->id ?>]" <?= disabled ?>>
+														                    	<select class="form-control single-select o9" name="id_canvas[<?= $respuesta->id ?>]" disabled>
 																					<option value="0">Selecciona...</option>
 																					<?php foreach ($opciones_canvas as $opcion_canvas) {
 																						$selected = '';

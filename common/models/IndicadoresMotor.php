@@ -53,6 +53,9 @@ class IndicadoresMotor extends \yii\db\ActiveRecord
 
     public function verOrden($id_area){
         $respuesta = RespuestasIndicadoresAreas::find()->where('id_respuesta_area = '.$id_area.' AND id_indicador = '.$this->id.' AND eliminado = 0')->one();
-        return $respuesta->orden;
+        if(isset($respuesta)) 
+            return $respuesta->orden; 
+        else 
+            return [];
     }
 }

@@ -15,6 +15,8 @@ use common\models\Clientes;
 use common\models\Sectores;
 use common\models\Planeaciones;
 use common\models\UsuariosClientes;
+use common\models\Suscripciones;
+use common\models\Paquetes;
 
 /**
  * ClientesController implements the CRUD actions for Clientes model.
@@ -64,13 +66,15 @@ class ClientesController extends Controller
                 'clientesDataProvider' => $clientesDataProvider,
             ]);
           }
+          
 
 
         } catch (\Exception $exception) {
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
-
+                $statusCode = 404;
+                $name = "";
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
         }
@@ -91,6 +95,20 @@ class ClientesController extends Controller
                 $cliente->fecha_registro = date('Y-m-d');
 
                 $cliente->save(false);
+
+
+
+                $paquetes = Paquetes::find()
+                        ->where('eliminado = 0' )
+                        ->orderBY(['precio' => SORT_ASC])
+                        ->all();
+
+                $suscripN = new Suscripciones();
+                $suscripN->id_paquete = $paquetes[0]->id_paquete;
+                $suscripN->id_cliente = $cliente->id;
+                $suscripN->id_openpay = "FREE";
+                $suscripN->save(false);
+                
 
                 $planeacion = new Planeaciones();
 
@@ -121,7 +139,6 @@ class ClientesController extends Controller
 
                 $planeacion->save(false);
 
-
                 return $this->redirect(['clientes/index']);
             }
 
@@ -137,6 +154,8 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
+                $statusCode = 401;
+                $name = "";
 
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
@@ -173,6 +192,8 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
+                $statusCode = 402;
+                $name = "";
 
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
@@ -198,9 +219,11 @@ class ClientesController extends Controller
             if ($exception !== null) {
                 $message = $exception->getMessage();
                 $flag = 1;
-
+                $statusCode = 403;
+                $name = "";
                 return $this->render('../site/error', ['exception' => $exception, 'statusCode' => $statusCode, 'name' => $name, 'message' => $message, 'flag' => $flag]);
             }
         }
     }
 }
+

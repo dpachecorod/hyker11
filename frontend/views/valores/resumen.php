@@ -63,10 +63,10 @@ $this->registerJsFile('@web/js/valores/resumen.js', ['depends' => [\yii\web\Jque
 
 																	<div class="card">
 																	  <div class="card-body cpc_cb">
-																			<div class="row">
+																			<!-- <div class="row"> -->
 																				<div class="form-group col-lg-12">
 																					<h5><?= $value['nombre'].' '.$value['apellido'] ?></h5>
-																					<!-- <label class="form-control-label" name="clientes[]" rows="2"><?= $value['username'] ?></label> -->
+																					<!-- <label class="form-control-label" name="clientes[]" rows="2"></label> -->
 																				</div>
 																				<div class="form-group col-lg-4">
 
@@ -84,7 +84,7 @@ $this->registerJsFile('@web/js/valores/resumen.js', ['depends' => [\yii\web\Jque
 																					<label class="form-control-label"> <h6>Colaboradores</h6> </label><br>
 																					<label class="form-control-label app" name="colaboradores[]" rows="2"><?= $value['colaboradores'] ?></label>
 																				</div>
-																			</div>
+																			<!-- </div> -->
 																	  </div>
 																	</div>
 																	<hr>

@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
 $this->params['ruta_breadcrumbs'][] = 'usuarios/index';
 $this->params['ruta_breadcrumbs'][] = '';
 
-if($session['tipo'] == '1'){
+if($session['tipo'] == '1' && $currentUsers < $maxUsers ){
 	$this->params['opciones'][] = 'Nuevo usuario';
 
 	$this->params['ruta_opciones'][] = 'usuarios/nuevo';
@@ -47,6 +47,7 @@ if($session['tipo'] == '1'){
 	    <?= $widgetUsuarios->renderPager() ?>
 	</div>
 </div>
+<p>Usuarios actuales <?php echo $currentUsers;?>/<?php echo $maxUsers?></p>
 
 <div class="card">
 	<div class="table-responsive">
