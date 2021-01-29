@@ -220,7 +220,7 @@ $widgetRespuestas4 = ListView::begin([
 								</div>
 								<div class="col-lg-6">
 									<div class="btn-group float-sm-right">
-										<a id="btn_nueva_1" href="javascript:void(0)" onclick="prepararNueva('1', '<?= $entorno_1->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+										<a id="btn_nueva_2" href="javascript:void(0)" onclick="prepararNueva('2', '<?= $entorno_2->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
 									</div>
 								</div>
 							</div>
@@ -272,7 +272,7 @@ $widgetRespuestas4 = ListView::begin([
 								</div>
 								<div class="col-lg-6">
 									<div class="btn-group float-sm-right">
-										<a id="btn_nueva_1" href="javascript:void(0)" onclick="prepararNueva('1', '<?= $entorno_1->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+										<a id="btn_nueva_3" href="javascript:void(0)" onclick="prepararNueva('3', '<?= $entorno_3->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
 									</div>
 								</div>
 							</div>
@@ -324,7 +324,7 @@ $widgetRespuestas4 = ListView::begin([
 								</div>
 								<div class="col-lg-6">
 									<div class="btn-group float-sm-right">
-										<a id="btn_nueva_1" href="javascript:void(0)" onclick="prepararNueva('1', '<?= $entorno_1->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
+										<a id="btn_nueva_4" href="javascript:void(0)" onclick="prepararNueva('4', '<?= $entorno_4->nombre ?>');" class="btn btn-success waves-effect waves-light"><i class="fa fa-plus mr-1"></i> Nueva respuesta</a>
 									</div>
 								</div>
 							</div>
