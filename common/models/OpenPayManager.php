@@ -133,9 +133,9 @@ class OpenPayManager{
             case 3002:
                 return "Tarjeta expirada";
             case 3003:
-                return "Fondos insuficientes";
+                return "Tarjeta declinada";
             case 3004:
-                return "La tarjeta fue reportada por robo";
+                return "Tarjeta declinada";
             case 3005:
                 return "La tarjeta ha sido rechazada por el sistema antifraude.";
             case 3006:
