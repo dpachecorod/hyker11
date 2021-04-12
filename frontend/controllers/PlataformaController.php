@@ -36,7 +36,7 @@ class PlataformaController extends Controller
                 'class' => AccessControl::className(),
                 'rules' => [
                     [
-                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard','cancelarsusc'],
+                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard','cancelarsusc','terminos'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -443,5 +443,8 @@ class PlataformaController extends Controller
             }
         }
     
+    }
+    public function actionTerminos(){
+        return $this->render('terminos');
     }
 }
