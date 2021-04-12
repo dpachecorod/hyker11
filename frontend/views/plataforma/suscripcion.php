@@ -191,7 +191,7 @@ if (!isset($model)) {
                     </div>
                 </div>
                 <div class="extrea-info">
-                    <p style="padding-top:8px">Al completar la compra se aceptan las condiciones de uso del sistema y el manejo de información de conformidad a nuestro aviso de privacidad.</p>
+                    <p style="padding-top:8px">Al completar la compra se aceptan los <a href="/plataforma/terminos" style="color:green">terminos y condiciones</a> de uso del sistema y el manejo de información de conformidad a nuestro aviso de privacidad.</p>
                 </div>
                 <?= Html::submitButton('Realizar Pago', ['class' => 'btn pay-button col-12', 'name' => 'login-button']); ?>
             </div>

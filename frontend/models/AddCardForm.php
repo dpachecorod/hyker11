@@ -34,7 +34,7 @@ class AddCardForm extends Model
 
             ['numero_tarjeta', 'trim'],
             ['numero_tarjeta', 'required'],
-            ['numero_tarjeta', 'string', 'min' => 16, 'max' => 18],
+            ['numero_tarjeta', 'string', 'min' => 16, 'max' => 16],
 
             ['mes_expiracion', 'trim'],
             ['mes_expiracion', 'required'],
@@ -46,7 +46,7 @@ class AddCardForm extends Model
 
             ['codigo_seguridad', 'trim'],
             ['codigo_seguridad', 'required'],
-            ['codigo_seguridad', 'string', 'min' => 3, 'max' => 3],
+            ['codigo_seguridad', 'string', 'min' => 3, 'max' => 4],
 
             ['paquete_id', 'trim'],
             ['paquete_id', 'required'],
