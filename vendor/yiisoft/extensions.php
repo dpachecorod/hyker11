@@ -3,6 +3,33 @@
 $vendorDir = dirname(__DIR__);
 
 return array (
+  'tomlutzenberger/yii2-googletagmanager' => 
+  array (
+    'name' => 'tomlutzenberger/yii2-googletagmanager',
+    'version' => '1.0.0.0',
+    'alias' => 
+    array (
+      '@TomLutzenberger/GoogleTagManager' => $vendorDir . '/tomlutzenberger/yii2-googletagmanager/src',
+    ),
+  ),
+  'tomlutzenberger/yii2-googleanalytics' => 
+  array (
+    'name' => 'tomlutzenberger/yii2-googleanalytics',
+    'version' => '1.0.0.0',
+    'alias' => 
+    array (
+      '@TomLutzenberger/GoogleAnalytics' => $vendorDir . '/tomlutzenberger/yii2-googleanalytics/src',
+    ),
+  ),
+  'execut/yii2-robots-txt' => 
+  array (
+    'name' => 'execut/yii2-robots-txt',
+    'version' => '9999999-dev',
+    'alias' => 
+    array (
+      '@execut/robotsTxt' => $vendorDir . '/execut/yii2-robots-txt',
+    ),
+  ),
   'yiisoft/yii2-swiftmailer' => 
   array (
     'name' => 'yiisoft/yii2-swiftmailer',
@@ -12,10 +39,19 @@ return array (
       '@yii/swiftmailer' => $vendorDir . '/yiisoft/yii2-swiftmailer/src',
     ),
   ),
+  'himiklab/yii2-sitemap-module' => 
+  array (
+    'name' => 'himiklab/yii2-sitemap-module',
+    'version' => '1.2.1.0',
+    'alias' => 
+    array (
+      '@himiklab/sitemap' => $vendorDir . '/himiklab/yii2-sitemap-module',
+    ),
+  ),
   'yiisoft/yii2-bootstrap' => 
   array (
     'name' => 'yiisoft/yii2-bootstrap',
-    'version' => '2.0.9.0',
+    'version' => '2.0.10.0',
     'alias' => 
     array (
       '@yii/bootstrap' => $vendorDir . '/yiisoft/yii2-bootstrap/src',
@@ -42,46 +78,10 @@ return array (
   'yiisoft/yii2-faker' => 
   array (
     'name' => 'yiisoft/yii2-faker',
-    'version' => '2.0.4.0',
+    'version' => '2.0.5.0',
     'alias' => 
     array (
-      '@yii/faker' => $vendorDir . '/yiisoft/yii2-faker',
-    ),
-  ),
-  'execut/yii2-robots-txt' => 
-  array (
-    'name' => 'execut/yii2-robots-txt',
-    'version' => '9999999-dev',
-    'alias' => 
-    array (
-      '@execut/robotsTxt' => $vendorDir . '/execut/yii2-robots-txt',
-    ),
-  ),
-  'himiklab/yii2-sitemap-module' => 
-  array (
-    'name' => 'himiklab/yii2-sitemap-module',
-    'version' => '1.2.1.0',
-    'alias' => 
-    array (
-      '@himiklab/sitemap' => $vendorDir . '/himiklab/yii2-sitemap-module',
-    ),
-  ),
-  'tomlutzenberger/yii2-googleanalytics' => 
-  array (
-    'name' => 'tomlutzenberger/yii2-googleanalytics',
-    'version' => '1.0.0.0',
-    'alias' => 
-    array (
-      '@TomLutzenberger/GoogleAnalytics' => $vendorDir . '/tomlutzenberger/yii2-googleanalytics/src',
-    ),
-  ),
-  'tomlutzenberger/yii2-googletagmanager' => 
-  array (
-    'name' => 'tomlutzenberger/yii2-googletagmanager',
-    'version' => '1.0.0.0',
-    'alias' => 
-    array (
-      '@TomLutzenberger/GoogleTagManager' => $vendorDir . '/tomlutzenberger/yii2-googletagmanager/src',
+      '@yii/faker' => $vendorDir . '/yiisoft/yii2-faker/src',
     ),
   ),
 );

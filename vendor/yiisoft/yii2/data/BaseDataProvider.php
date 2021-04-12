@@ -16,15 +16,15 @@ use yii\base\InvalidArgumentException;
  *
  * For more details and usage information on BaseDataProvider, see the [guide article on data providers](guide:output-data-providers).
  *
- * @property int $count The number of data models in the current page. This property is read-only.
+ * @property-read int $count The number of data models in the current page. This property is read-only.
  * @property array $keys The list of key values corresponding to [[models]]. Each data model in [[models]] is
  * uniquely identified by the corresponding key value in this array.
  * @property array $models The list of data models in the current page.
  * @property Pagination|false $pagination The pagination object. If this is false, it means the pagination is
- * disabled. Note that the type of this property differs in getter and setter. See [[getPagination()]] and
+ * disabled. Note that the type of this property differs in getter and setter. See [[getPagination()]]  and
  * [[setPagination()]] for details.
  * @property Sort|bool $sort The sorting object. If this is false, it means the sorting is disabled. Note that
- * the type of this property differs in getter and setter. See [[getSort()]] and [[setSort()]] for details.
+ * the type of this property differs in getter and setter. See [[getSort()]]  and [[setSort()]] for details.
  * @property int $totalCount Total number of possible data models.
  *
  * @author Qiang Xue <qiang.xue@gmail.com>
@@ -46,9 +46,6 @@ abstract class BaseDataProvider extends Component implements DataProviderInterfa
     public $id;
 
     private $_sort;
-    /**
-     * @var Pagination|false
-     */
     private $_pagination;
     private $_keys;
     private $_models;
@@ -186,19 +183,14 @@ abstract class BaseDataProvider extends Component implements DataProviderInterfa
 
     /**
      * Returns the pagination object used by this data provider.
+     * Note that you should call [[prepare()]] or [[getModels()]] first to get correct values
+     * of [[Pagination::totalCount]] and [[Pagination::pageCount]].
      * @return Pagination|false the pagination object. If this is false, it means the pagination is disabled.
      */
     public function getPagination()
     {
         if ($this->_pagination === null) {
             $this->setPagination([]);
-        }
-
-        if (($this->_pagination !== false) && ($this->_pagination->totalCount === null)) {
-            if ($this->_totalCount === null) {
-                $this->setTotalCount($this->prepareTotalCount());
-            }
-            $this->_pagination->totalCount = $this->_totalCount;
         }
 
         return $this->_pagination;
