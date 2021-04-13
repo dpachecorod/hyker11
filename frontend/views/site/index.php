@@ -233,6 +233,8 @@ $this->title = 'Hiker 11';
                                 <aside>
                                     <h3>Linea Hiker11</h3>
                                     <a href="callto:<?= $registrate->telefono ?>"><?= $registrate->telefono_visible ?></a>
+                                    <a> Av. Cuauhtémoc 818 interior D, Ciudad del Sol, Zapopan, Jalisco, C.P. 45050. </a>
+                                    <a>contacto@hiker11.mx</a>
                                 </aside>
                             </li>
                         </ul>
