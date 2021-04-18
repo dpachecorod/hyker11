@@ -36,7 +36,7 @@ class PlataformaController extends Controller
                 'class' => AccessControl::className(),
                 'rules' => [
                     [
-                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion', 'addcard','cancelarsusc','terminos'],
+                        'actions' => ['index', 'perfil', 'guardar-foto-usuario', 'configuracion', 'guardar-foto-cliente','suscripcion','cancelarsusc','terminos'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -44,7 +44,7 @@ class PlataformaController extends Controller
                 'denyCallback' => function($rule, $action){
                     return $action->controller->redirect('login');
                 },
-                'except'=> ['registro','login','signup','auth','card'],
+                'except'=> ['registro','login','signup','auth','card', 'addcard'],
             ],
             'verbs' => [
                 'class' => VerbFilter::className(),
@@ -395,7 +395,9 @@ class PlataformaController extends Controller
     }
 
     public function actionAddcard(){
-        $model = new AddCardForm();
+	//$data = Yii::$app->request->post();
+return $this->renderPartial('login');
+        /*$model = new AddCardForm();
         $suscrip = "";
         if ($model->load(Yii::$app->request->post())) {
             $suscrip = $model->save();
@@ -416,7 +418,7 @@ class PlataformaController extends Controller
         $isSuscriptionDetected = false;
         return $this->render('suscripcion', ['paquetes' =>$paquetes, 'isSuscriptionDetected' => $isSuscriptionDetected,
             'model' => $model,'openpayError' => $suscrip, 'step'=>2, 'selectedPackage' => $selectedPackage
-        ]);
+        ]);*/
     }
     public function actionCancelarsusc(){
         $opManager = new OpenPayManager();

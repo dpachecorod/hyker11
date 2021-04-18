@@ -8,11 +8,164 @@ if (!isset($model)) {
 }
 
  $this->title = 'Suscripción';
- 
+ $this->registerJsFile('https://resources.openpay.mx/lib/openpay-js/1.2.38/openpay.v1.min.js'); 
  if (!$isSuscriptionDetected ) {?>
 <!-- No suscription detected -->
 
 <P><?php if(isset($error))echo $error;?>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
+
+<script>
+
+var step = <?php if(isset($step)) echo $step; else echo 1;?>;
+var selectedPackageId = <?php if(isset($selectedPackage)) echo $selectedPackage->id_paquete; else echo 0;?>;
+var selectedPrice =  <?php if(isset($selectedPackage)) echo $selectedPackage->precio; else echo 0;?>;
+var selectedPackageName =  "<?php if(isset($selectedPackage)) echo $selectedPackage->nombre; else echo "-";?>";
+var selectedMaxUsers = <?php if(isset($selectedPackage)) echo $selectedPackage->max_users; else echo 0;?>;
+console.log(selectedPackageName)
+
+$( document ).ready(function() {
+    
+    hiddeAllSteps()
+    onStepChenged()
+    loadPackage()
+
+    $("#cancelSuscripBtn").click(function(){
+	    $('#modalConfirmarEliminar').modal('show');
+    });
+
+    $(".selectPackageBtn").click(function(){
+        selectedPackageId = $(this).attr("selectedPackageId")
+        selectedPackageName = $(this).attr("selectedPackageName")
+        selectedMaxUsers = $(this).attr("selectedMaxUsers")
+        selectedPrice = $(this).attr("selectedPrice")
+        onSelectedPackage()
+    });
+    $(".continueBtn").click(function(){
+        loadPackage()
+        step = 2;
+        onStepChenged()
+    });
+    
+    
+
+
+    function loadPackage(){
+        if(selectedPackageId == 0) selectFirst()
+        $('#paquete_id_form').val(selectedPackageId)
+        $("#selectedPackageDescription").text(selectedPackageName)
+        $("#selectedPackageDescription2").text("$"+selectedPrice+"/mes")
+        $("#selectedPackageDescription3").text(selectedMaxUsers)
+        onSelectedPackage()
+    }
+
+    function onSelectedPackage(){
+        removeSelectedStyles()
+        addSelectedStyleForSelectedPackage()
+    }
+
+    $(".backBtn").click(function(){
+        step = step - 1;
+        onStepChenged()
+    });
+
+    function onStepChenged(){
+        updateCurrentStepIndicator()
+        hiddeAllSteps()
+        switch (step) {
+            case 2:
+                $("#secondStepContainer").show()
+                break;
+            case 3:
+                $("#thirdStepContainer").show()
+                break;
+            default:
+                $("#firstStepContainer").show()
+                break;
+        }
+    }
+
+    function hiddeAllSteps(){
+        $(".steps-container").hide()
+    }
+
+    function updateCurrentStepIndicator(){
+        $("#currentStepIndicator").text("Paso "+ step + " de 2")
+        
+    }
+
+    function removeSelectedStyles(){
+        $(".package-button-item").removeClass("selected-package-button")
+        $(".package-button-item").addClass("package-button")
+        $(".package-item").removeClass("selected-package")
+        $(".package-item").addClass("package")
+    }
+
+    function addSelectedStyleForSelectedPackage(){
+        $("#btn-"+selectedPackageId).addClass("selected-package-button")
+        $("#btn-"+selectedPackageId).removeClass("package-button")
+        $(".item-"+selectedPackageId).addClass("selected-package")
+        $(".item-"+selectedPackageId).removeClass("package")
+    }
+
+    function selectFirst(){
+        selectedPackageId = $(".package-button-item").first().attr("selectedPackageId")
+        selectedPackageName = $(".package-button-item").first().attr("selectedPackageName")
+        selectedMaxUsers = $(".package-button-item").first().attr("selectedMaxUsers")
+        selectedPrice = $(".package-button-item").first().attr("selectedPrice")
+        onSelectedPackage()
+    }
+    
+
+    $("#submit-btn").click(function(){
+	OpenPay.setId('mzztcnncqmpakfefjnw3');
+    	OpenPay.setApiKey('pk_282cfd13472e4aacb2b115dda5027962');
+    	OpenPay.setSandboxMode(true);
+	console.log(OpenPay);
+
+        titular = $('#addcardform-titular').val()
+        tarjeta = $('#addcardform-numero_tarjeta').val()
+        mes = $('#addcardform-mes_expiracion').val()
+        ano = $('#addcardform-ano_expiracion').val()
+        cv = $('#addcardform-codigo_seguridad').val()
+        console.log(titular, tarjeta, mes,ano, cv)
+        OpenPay.token.create({
+            "card_number":tarjeta,
+            "holder_name":titular,
+            "expiration_year":ano,
+            "expiration_month":mes,
+            "cvv2":cv
+        }, result => {
+		$.ajax({
+                url: 'addcard',
+                type: 'POST',
+                data: {
+                    id: result.data.id,
+                },
+                success: function (data) {
+			console.log(data)
+                },
+                complete: function(data){
+                }
+            }); 
+
+console.log(result)
+
+       }, error => {
+            console.log(error)
+        });
+    });
+});
+
+
+
+
+</script>
+
+
+
+
 <div class="col-12 col-sm-12 col-md-12 col-lg-8 offset-lg-2">
     <p id="currentStepIndicator"></p>
     <div id="firstStepContainer" class="steps-container">
@@ -92,7 +245,11 @@ if (!isset($model)) {
                 <div>
                     <div class="col-md-12 card active">
                         <br>
-                        <?php $form = ActiveForm::begin(['action' => ['plataforma/addcard'],'id' => 'payment-form']);?>
+
+
+
+
+<?php $form = ActiveForm::begin(['action' => ['plataforma/addcard'],'id' => 'payment-form']);?>
                         <!-- <form action="addcard" method="POST" id="payment-form" style="padding-top:36px; padding-bottom:36px;"> -->
                             <input type="hidden" name="token_id" id="token_id">
                             <?= $model->getHiddenFormTokenField();?>
@@ -156,6 +313,14 @@ if (!isset($model)) {
                                     </div>
                                 </div>
                             </div>
+
+
+
+
+
+<?php ActiveForm::end(); ?>
+
+
                         <br>
                     </div>  
                 </div>
@@ -193,11 +358,11 @@ if (!isset($model)) {
                 <div class="extrea-info">
                     <p style="padding-top:8px">Al completar la compra se aceptan los <a href="/plataforma/terminos" style="color:green">terminos y condiciones</a> de uso del sistema y el manejo de información de conformidad a nuestro aviso de privacidad.</p>
                 </div>
-                <?= Html::submitButton('Realizar Pago', ['class' => 'btn pay-button col-12', 'name' => 'login-button']); ?>
+	
+<button id="submit-btn" class="btn pay-button col-12" type="submit">Realizar Pago<button>
             </div>
            
         </div>
-        <?php ActiveForm::end(); ?>
     </div>
 </div>
 <?php }?>
@@ -323,107 +488,4 @@ if (!isset($model)) {
 		</div>
 	</div>
 </div>
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
 
-<script>
-
-var step = <?php if(isset($step)) echo $step; else echo 1;?>;
-var selectedPackageId = <?php if(isset($selectedPackage)) echo $selectedPackage->id_paquete; else echo 0;?>;
-var selectedPrice =  <?php if(isset($selectedPackage)) echo $selectedPackage->precio; else echo 0;?>;
-var selectedPackageName =  "<?php if(isset($selectedPackage)) echo $selectedPackage->nombre; else echo "-";?>";
-var selectedMaxUsers = <?php if(isset($selectedPackage)) echo $selectedPackage->max_users; else echo 0;?>;
-console.log(selectedPackageName)
-
-$( document ).ready(function() {
-    hiddeAllSteps()
-    onStepChenged()
-    loadPackage()
-
-    $("#cancelSuscripBtn").click(function(){
-	    $('#modalConfirmarEliminar').modal('show');
-    });
-
-    $(".selectPackageBtn").click(function(){
-        selectedPackageId = $(this).attr("selectedPackageId")
-        selectedPackageName = $(this).attr("selectedPackageName")
-        selectedMaxUsers = $(this).attr("selectedMaxUsers")
-        selectedPrice = $(this).attr("selectedPrice")
-        onSelectedPackage()
-    });
-    $(".continueBtn").click(function(){
-        loadPackage()
-        step = 2;
-        onStepChenged()
-    });
-
-    function loadPackage(){
-        if(selectedPackageId == 0) selectFirst()
-        $('#paquete_id_form').val(selectedPackageId)
-        $("#selectedPackageDescription").text(selectedPackageName)
-        $("#selectedPackageDescription2").text("$"+selectedPrice+"/mes")
-        $("#selectedPackageDescription3").text(selectedMaxUsers)
-        onSelectedPackage()
-    }
-
-    function onSelectedPackage(){
-        removeSelectedStyles()
-        addSelectedStyleForSelectedPackage()
-    }
-
-    $(".backBtn").click(function(){
-        step = step - 1;
-        onStepChenged()
-    });
-
-    function onStepChenged(){
-        updateCurrentStepIndicator()
-        hiddeAllSteps()
-        switch (step) {
-            case 2:
-                $("#secondStepContainer").show()
-                break;
-            case 3:
-                $("#thirdStepContainer").show()
-                break;
-            default:
-                $("#firstStepContainer").show()
-                break;
-        }
-    }
-
-    function hiddeAllSteps(){
-        $(".steps-container").hide()
-    }
-
-    function updateCurrentStepIndicator(){
-        $("#currentStepIndicator").text("Paso "+ step + " de 2")
-        
-    }
-
-    function removeSelectedStyles(){
-        $(".package-button-item").removeClass("selected-package-button")
-        $(".package-button-item").addClass("package-button")
-        $(".package-item").removeClass("selected-package")
-        $(".package-item").addClass("package")
-    }
-
-    function addSelectedStyleForSelectedPackage(){
-        $("#btn-"+selectedPackageId).addClass("selected-package-button")
-        $("#btn-"+selectedPackageId).removeClass("package-button")
-        $(".item-"+selectedPackageId).addClass("selected-package")
-        $(".item-"+selectedPackageId).removeClass("package")
-    }
-
-    function selectFirst(){
-        selectedPackageId = $(".package-button-item").first().attr("selectedPackageId")
-        selectedPackageName = $(".package-button-item").first().attr("selectedPackageName")
-        selectedMaxUsers = $(".package-button-item").first().attr("selectedMaxUsers")
-        selectedPrice = $(".package-button-item").first().attr("selectedPrice")
-        onSelectedPackage()
-    }
-});
-
-
-
-
-</script>
