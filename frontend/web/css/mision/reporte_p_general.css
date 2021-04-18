@@ -1,0 +1,365 @@
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+/* ------------ REPORTE ---------------  */
+.invoice-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background-color: #ffffff;
+    /* border: 1px solid #eee; */
+    box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+    font-size: 16px;
+    line-height: 24px;
+    font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+    color: #555;
+}
+
+.invoice-box table tr.top table td.title img{
+    height: 100%;
+    max-height: 90px;
+    width: auto;
+}
+
+.btn_volver {
+  /* display: flex!important;
+  position: relative;
+  left: 42% */
+}
+
+.invoice-box table {
+    width: 100%;
+    line-height: inherit;
+    text-align: left;
+}
+
+.invoice-box table td {
+    padding: 5px;
+    vertical-align: top;
+}
+
+/* .invoice-box table tr td:nth-child(2) {
+    text-align: right;
+}*/
+
+.invoice-box table tr.top table td {
+    padding-bottom: 0;
+}
+
+.invoice-box table tr.top table td.title {
+    font-size: 45px;
+    line-height: 45px;
+    color: #333;
+}
+
+.invoice-box table tr.information table td {
+    padding-bottom: 40px;
+}
+
+.invoice-box table tr.heading td {
+    background: #eee;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.invoice-box table tr.details td {
+    padding-bottom: 0px;
+    padding-top: 0px;
+}
+
+.invoice-box table tr.item td{
+    border-bottom: 1px solid #eee;
+}
+
+.invoice-box table tr.item.last td {
+    border-bottom: none;
+}
+
+.invoice-box table tr.total td:nth-child(2) {
+    border-top: 2px solid #eee;
+    font-weight: bold;
+}
+
+@media only screen and (max-width: 600px) {
+    .invoice-box table tr.top table td {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+
+    .invoice-box table tr.information table td {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+}
+
+/** RTL **/
+.rtl {
+    direction: rtl;
+    font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+}
+
+.rtl table {
+    text-align: right;
+}
+
+#prueba2 {
+    margin-top: 20px;
+    padding: 0px !important;
+}
+
+.progress-wrapper{
+    font-size: 12px;
+}
+
+.titulos_enlaces{
+    font-size: 13px;
+}
+
+#contenedor_grafica{
+    height: 300px;
+}
+
+
+
+
+
+
+/* ------------ PROPÓSITO ---------------  */
+a.disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+.circle-container {
+  width: 15em;
+  height: 15em;
+  border-radius: 50%;
+  padding: 0;
+  list-style: none;
+  margin: 5em auto 0;
+  /*border: solid 5px #d87615;*/
+  margin: 0;
+  position: relative;
+  /*position: absolute;*/
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  margin-left: 50px;
+}
+.circle-container > * {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -3em;
+  width: 4em;
+  height: 4em;
+}
+.circle-container > *:nth-of-type(1) {
+  transform: rotate(-125deg) translate(6em) rotate(125deg);
+  cursor: pointer;
+}
+.circle-container > *:nth-of-type(2) {
+  transform: rotate(-69deg) translate(7em) rotate(69deg);
+  cursor: pointer;
+}
+.circle-container > *:nth-of-type(3) {
+  transform: rotate(-19deg) translate(8em) rotate(19deg);
+  cursor: pointer;
+}
+.circle-container > *:nth-of-type(4) {
+  transform: rotate(28deg) translate(8em) rotate(-28deg);
+  cursor: pointer;
+}
+.circle-container > *:nth-of-type(5) {
+  transform: rotate(73deg) translate(8em) rotate(-73deg);
+  cursor: pointer;
+}
+.circle-container > *:nth-of-type(6) {
+  transform: rotate(130deg) translate(7em) rotate(-130deg);
+  cursor: pointer;
+}
+.circle-container img {
+  display: block;
+  max-width: 100%;
+  border-radius: 50%;
+  /*filter: grayscale(100%);*/
+  border: solid 5px #fe951c;
+  transition: 0.15s;
+}
+.circle-container img:hover {
+  filter: grayscale(0);
+}
+
+
+/* Estilos para div circular */
+#menu {
+  position: relative;
+  width: 100px;
+  height: 24px;
+  line-height: 24px;
+  color: white;
+  background-color: peru;
+  border: 1px solid peru;
+  border-radius: 2px;
+  padding-left: 24px;
+}
+#menu:before {
+  position: absolute;
+  content: '';
+  height: 40px;
+  width: 40px;
+  top: -9px; /* (height of parent - height of pseudo) / 2 - border-top of parent for vertical mid */
+  /* top: -17px;  (height of parent - height of pseudo) - border-top of parent for bottom align */
+  left: -24px; /* some value less than width - depends on amount of overlap needed */
+  border: 1px solid transparent;
+  background-image: url(http://lorempixel.com/40/40/people/1);
+  background-color: peru;
+  border-radius: 50%;
+}
+
+.circle{
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  float:left;
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  /*border: 2px solid black;*/
+  background: #fff;
+}
+
+.rectangle{
+  width:300px;
+  min-height:80px;
+  background:#fff;
+  float:left;
+  margin-top:20px;
+  margin-left:-50px;
+  position:relative;
+  z-index:1;
+  padding-left:60px;
+  border: 2px solid #fecd08;
+  padding-top:1px;
+}
+
+.textarea_rectangle{
+  height:70px;
+  width:240px;
+  border-style: none;
+  border-color: Transparent;
+  overflow: auto;
+  font-family:arial;
+  font-size:13px;
+  resize: none;
+  /* overflow:hidden; */
+}
+
+.contenedor_campo {
+  float: right;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+#contenedor_1{
+  width: 400px;
+  background: #fff;
+  border: 2px solid #fecd08;
+  padding: 5px;
+}
+
+#titulo_inicio{
+  margin-bottom: 5px;
+}
+
+#campo_1{
+  margin-top: 5px;
+  width: 100%;
+  border-style: none;
+  border-color: Transparent;
+  background: #fff;
+  resize: none;
+}
+
+
+#contenedor_6{
+  width: 400px;
+  background: #fff;
+  border: 2px solid #fecd08;
+  padding: 5px;
+}
+
+#titulo_final{
+  margin-bottom: 5px;
+}
+
+#campo_6{
+  margin-top: 5px;
+  width: 100%;
+  border-style: none;
+  border-color: Transparent;
+  background: #fff;
+  resize: none;
+}
+.flecha_horizontal{
+  width: 50px;
+}
+
+.flecha_vertical {
+  width: 100px;
+  position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.flecha_fondo {
+  width: 100px;
+  position:absolute;
+  bottom:0;
+}
+
+.contenedor_flecha{
+  text-align: center;
+}
+
+.display_block{
+  display: block;
+}
+
+/*Nuevo*/
+.subtitulo_tipo{
+    font-size: 11px;
+}
+
+.nombre_empresa{
+    font-size: 13px;
+}
+
+.fechas_encabezado{
+    font-size: 11px;
+}
+
+.campo_texto{
+  font-size: 12px;
+}
+
+.campo_titulo{
+  font-weight: 800;
+  font-size: 12px;
+}

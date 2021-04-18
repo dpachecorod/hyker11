@@ -1,0 +1,24 @@
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+.resultados_r {
+  width: 90%!important;
+}
+
+.form_resultados {
+  width: 100%!important;
+}
+
+.float-sm-left.mr-1 {
+  margin-left: 8px;
+}

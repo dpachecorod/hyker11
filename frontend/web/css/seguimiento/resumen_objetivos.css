@@ -1,0 +1,55 @@
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+
+.borde_marcado{
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+	border-bottom: 1px solid #0000004d;
+    border-left: 1px solid #0000004d;
+    border-right: 1px solid #0000004d;
+}
+
+.col_5{
+	width: 5%;
+}
+.col_10{
+	width: 10%;
+}
+.col_15{
+	width: 15%;
+}
+.col_20{
+	width: 20%;
+}
+.col_25{
+	width: 25%;
+}
+.col_30{
+	width: 30%;
+}
+.col_35{
+	width: 35%;
+}
+.col_40{
+	width: 40%;
+}
+.col_45{
+	width: 45%;
+}
+.col_50{
+	width: 50%;
+}
+
+.fila_total{
+	background-color: #c3bebe33;
+}

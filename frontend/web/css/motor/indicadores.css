@@ -1,0 +1,17 @@
+hr.title {
+  border-top: 1px solid orange;
+}
+
+.ind_title {
+  text-transform: uppercase;
+}
+
+.ind_text {
+  text-transform: none;
+  font-size: .90rem;
+}
+
+/* .card-body.ind_cb {
+  max-height: 35rem!important;
+  overflow: auto!important;
+} */

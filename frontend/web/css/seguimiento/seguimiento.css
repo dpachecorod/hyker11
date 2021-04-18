@@ -1,0 +1,139 @@
+.btn_h {
+  margin-left: 1rem!important;
+}
+
+.btn_h1 {
+  margin-left: 0!important;
+}
+
+.group_h {
+  margin-bottom: 1rem;
+  box-shadow: none!important;
+}
+
+
+.sem_resp {
+	height: 14rem!important;
+	max-height: 14rem!important;
+}
+
+.pt-0 {
+	height: 19rem!important;
+	max-height: 19rem!important;
+}
+
+.contenedor_id_objetivo{
+	padding: 3px 15px;
+	border-radius: 25px;
+	background-color: #d87615;
+	color: #ffffff;
+	margin-right: 15px;
+}
+
+.fuente_periodo{
+	font-size: 11px;
+}
+
+.contenedor_resultados{
+	min-height: 200px;
+	height: 200px;
+	overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.contenedor_resultados .row:first-child{
+	border-top: 3px solid #d87615 !important;
+	border-bottom: 3px solid #d87615 !important;
+	padding-top: 10px;
+}
+
+.contenedor_resultados .row{
+	border-bottom: 3px solid #d87615 !important;
+	padding-top: 10px;
+}
+
+.tabla_resultados, .tabla_resultados table{
+	height: 100%;
+}
+
+.semana_actual{
+	background-color: #d87615a6;
+}
+
+.titulo_responsable{
+	font-size: 11px;
+	font-weight: 800;
+	display: block;
+}
+
+.contenido_resultado{
+	font-size: 11px;
+	display: block;
+}
+
+.check_estatus{
+	display: block;
+}
+
+table.table td, table.table th{
+	border-left: 3px solid #d87615;
+	border-right: 3px solid #d87615;
+}
+
+table.table th{
+	border-bottom: 3px solid #d87615 !important;
+	text-align: center;
+	min-width: 200px;
+	width: 200px;
+}
+
+table.table td{
+	padding: 0px !important;
+}
+
+.contenedor_resultado_chequeo{
+	border: 1px solid #d87615 !important;
+	padding: 7px !important;
+}
+
+.btn_borrar_resultado{
+	float: right;
+}
+
+.label_boton{
+	width: 100%;
+}
+
+.espacio_porcentaje{
+	float: right;
+}
+
+.campo_romper{
+	white-space: normal;
+	text-align: justify;
+}
+
+.contenedor_paginas{
+	border-bottom: 4px solid #d87615;
+    margin-right: 0px !important;
+    margin-left: 0px !important;
+    margin-bottom: 15px;
+}
+
+.contenedor_boton_pagina{
+	text-align: center;
+	padding: 10px;
+	background-color: #e0dbdb;
+}
+
+.btn_pagina{
+	font-weight: 800;
+}
+
+.pagina_activa{
+	background-color: #d87615 !important;
+}
+
+.btn_activo{
+	color: #ffffff !important;
+}
